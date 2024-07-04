@@ -1,0 +1,2819 @@
+
+<!DOCTYPE html>
+<html>
+	<head>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+		<title>staticlint: Go Coverage Report</title>
+		<style>
+			body {
+				background: black;
+				color: rgb(80, 80, 80);
+			}
+			body, pre, #legend span {
+				font-family: Menlo, monospace;
+				font-weight: bold;
+			}
+			#topbar {
+				background: black;
+				position: fixed;
+				top: 0; left: 0; right: 0;
+				height: 42px;
+				border-bottom: 1px solid rgb(80, 80, 80);
+			}
+			#content {
+				margin-top: 50px;
+			}
+			#nav, #legend {
+				float: left;
+				margin-left: 10px;
+			}
+			#legend {
+				margin-top: 12px;
+			}
+			#nav {
+				margin-top: 10px;
+			}
+			#legend span {
+				margin: 0 5px;
+			}
+			.cov0 { color: rgb(192, 0, 0) }
+.cov1 { color: rgb(128, 128, 128) }
+.cov2 { color: rgb(116, 140, 131) }
+.cov3 { color: rgb(104, 152, 134) }
+.cov4 { color: rgb(92, 164, 137) }
+.cov5 { color: rgb(80, 176, 140) }
+.cov6 { color: rgb(68, 188, 143) }
+.cov7 { color: rgb(56, 200, 146) }
+.cov8 { color: rgb(44, 212, 149) }
+.cov9 { color: rgb(32, 224, 152) }
+.cov10 { color: rgb(20, 236, 155) }
+
+		</style>
+	</head>
+	<body>
+		<div id="topbar">
+			<div id="nav">
+				<select id="files">
+				
+				<option value="file0">github.com/kosalnik/metrics/cmd/staticlint/main.go (54.5%)</option>
+				
+				<option value="file1">github.com/kosalnik/metrics/cmd/staticlint/passes/exitonmain/exitonmain.go (89.2%)</option>
+				
+				<option value="file2">github.com/kosalnik/metrics/internal/application/client/client.go (0.0%)</option>
+				
+				<option value="file3">github.com/kosalnik/metrics/internal/application/client/http_client_wrapper.go (0.0%)</option>
+				
+				<option value="file4">github.com/kosalnik/metrics/internal/application/client/sender_grpc.go (0.0%)</option>
+				
+				<option value="file5">github.com/kosalnik/metrics/internal/application/client/sender_pool.go (71.4%)</option>
+				
+				<option value="file6">github.com/kosalnik/metrics/internal/application/client/sender_rest.go (0.0%)</option>
+				
+				<option value="file7">github.com/kosalnik/metrics/internal/application/client/sender_simple.go (0.0%)</option>
+				
+				<option value="file8">github.com/kosalnik/metrics/internal/application/client/set_real_ip_mutator.go (0.0%)</option>
+				
+				<option value="file9">github.com/kosalnik/metrics/internal/backup/backup.go (65.0%)</option>
+				
+				<option value="file10">github.com/kosalnik/metrics/internal/backup/backupmanager.go (70.0%)</option>
+				
+				<option value="file11">github.com/kosalnik/metrics/internal/backup/recover.go (86.7%)</option>
+				
+				<option value="file12">github.com/kosalnik/metrics/internal/config/agent_flags.go (64.7%)</option>
+				
+				<option value="file13">github.com/kosalnik/metrics/internal/config/config.go (100.0%)</option>
+				
+				<option value="file14">github.com/kosalnik/metrics/internal/config/config_from_file.go (50.0%)</option>
+				
+				<option value="file15">github.com/kosalnik/metrics/internal/config/server_flags.go (69.8%)</option>
+				
+				<option value="file16">github.com/kosalnik/metrics/internal/crypt/cipher.go (75.0%)</option>
+				
+				<option value="file17">github.com/kosalnik/metrics/internal/crypt/cipher_interceptor.go (100.0%)</option>
+				
+				<option value="file18">github.com/kosalnik/metrics/internal/crypt/cipher_middleware.go (76.5%)</option>
+				
+				<option value="file19">github.com/kosalnik/metrics/internal/crypt/cipher_mutator.go (85.7%)</option>
+				
+				<option value="file20">github.com/kosalnik/metrics/internal/crypt/sign.go (100.0%)</option>
+				
+				<option value="file21">github.com/kosalnik/metrics/internal/crypt/sign_interceptor.go (80.0%)</option>
+				
+				<option value="file22">github.com/kosalnik/metrics/internal/crypt/sign_middleware.go (85.7%)</option>
+				
+				<option value="file23">github.com/kosalnik/metrics/internal/crypt/sign_mutator.go (91.7%)</option>
+				
+				<option value="file24">github.com/kosalnik/metrics/internal/handlers/get_all.go (60.7%)</option>
+				
+				<option value="file25">github.com/kosalnik/metrics/internal/handlers/get_one.go (73.8%)</option>
+				
+				<option value="file26">github.com/kosalnik/metrics/internal/handlers/ping.go (100.0%)</option>
+				
+				<option value="file27">github.com/kosalnik/metrics/internal/handlers/update.go (75.0%)</option>
+				
+				<option value="file28">github.com/kosalnik/metrics/internal/handlers/update_batch.go (71.4%)</option>
+				
+				<option value="file29">github.com/kosalnik/metrics/internal/log/logger.go (38.5%)</option>
+				
+				<option value="file30">github.com/kosalnik/metrics/internal/memstorage/memstorage.go (67.2%)</option>
+				
+				<option value="file31">github.com/kosalnik/metrics/internal/metric/metric.go (81.8%)</option>
+				
+				<option value="file32">github.com/kosalnik/metrics/internal/models/metrics.go (85.7%)</option>
+				
+				<option value="file33">github.com/kosalnik/metrics/internal/postgres/db.go (75.0%)</option>
+				
+				<option value="file34">github.com/kosalnik/metrics/internal/postgres/postgres.go (65.2%)</option>
+				
+				<option value="file35">github.com/kosalnik/metrics/internal/util/net.go (66.7%)</option>
+				
+				<option value="file36">github.com/kosalnik/metrics/internal/version/version.go (83.3%)</option>
+				
+				</select>
+			</div>
+			<div id="legend">
+				<span>not tracked</span>
+			
+				<span class="cov0">not covered</span>
+				<span class="cov8">covered</span>
+			
+			</div>
+		</div>
+		<div id="content">
+		
+		<pre class="file" id="file0" style="display: none">// Package staticlint - составной стат-анализатор для анализа кода по множеству правил.
+// Включает в себя:
+// * все стандартные статические анализаторы пакета golang.org/x/tools/go/analysis/passes;
+// * все анализаторы класса SA пакета staticcheck.io;
+// * анализатор U1000 пакета staticcheck.io;
+// * github.com/tdakkota/asciicheck;
+// * github.com/timakin/bodyclose/passes/bodyclose;
+// * и анализатор использования os.Exit в main функции пакета main;
+// Использование:
+// ./staticlint [fileSelector]
+// Для помощи, набрать ./staticlint -help
+package main
+
+import (
+        "strings"
+
+        "github.com/kosalnik/metrics/cmd/staticlint/passes/exitonmain"
+
+        "github.com/tdakkota/asciicheck"
+        "github.com/timakin/bodyclose/passes/bodyclose"
+        "golang.org/x/tools/go/analysis"
+        "golang.org/x/tools/go/analysis/multichecker"
+        "golang.org/x/tools/go/analysis/passes/appends"
+        "golang.org/x/tools/go/analysis/passes/asmdecl"
+        "golang.org/x/tools/go/analysis/passes/assign"
+        "golang.org/x/tools/go/analysis/passes/atomic"
+        "golang.org/x/tools/go/analysis/passes/atomicalign"
+        "golang.org/x/tools/go/analysis/passes/bools"
+        "golang.org/x/tools/go/analysis/passes/buildssa"
+        "golang.org/x/tools/go/analysis/passes/buildtag"
+        "golang.org/x/tools/go/analysis/passes/cgocall"
+        "golang.org/x/tools/go/analysis/passes/composite"
+        "golang.org/x/tools/go/analysis/passes/copylock"
+        "golang.org/x/tools/go/analysis/passes/ctrlflow"
+        "golang.org/x/tools/go/analysis/passes/deepequalerrors"
+        "golang.org/x/tools/go/analysis/passes/defers"
+        "golang.org/x/tools/go/analysis/passes/directive"
+        "golang.org/x/tools/go/analysis/passes/errorsas"
+        "golang.org/x/tools/go/analysis/passes/fieldalignment"
+        "golang.org/x/tools/go/analysis/passes/findcall"
+        "golang.org/x/tools/go/analysis/passes/framepointer"
+        "golang.org/x/tools/go/analysis/passes/httpmux"
+        "golang.org/x/tools/go/analysis/passes/httpresponse"
+        "golang.org/x/tools/go/analysis/passes/ifaceassert"
+        "golang.org/x/tools/go/analysis/passes/inspect"
+        "golang.org/x/tools/go/analysis/passes/loopclosure"
+        "golang.org/x/tools/go/analysis/passes/lostcancel"
+        "golang.org/x/tools/go/analysis/passes/nilfunc"
+        "golang.org/x/tools/go/analysis/passes/nilness"
+        "golang.org/x/tools/go/analysis/passes/pkgfact"
+        "golang.org/x/tools/go/analysis/passes/printf"
+        "golang.org/x/tools/go/analysis/passes/reflectvaluecompare"
+        "golang.org/x/tools/go/analysis/passes/shadow"
+        "golang.org/x/tools/go/analysis/passes/shift"
+        "golang.org/x/tools/go/analysis/passes/sigchanyzer"
+        "golang.org/x/tools/go/analysis/passes/slog"
+        "golang.org/x/tools/go/analysis/passes/sortslice"
+        "golang.org/x/tools/go/analysis/passes/stdmethods"
+        "golang.org/x/tools/go/analysis/passes/stdversion"
+        "golang.org/x/tools/go/analysis/passes/stringintconv"
+        "golang.org/x/tools/go/analysis/passes/structtag"
+        "golang.org/x/tools/go/analysis/passes/testinggoroutine"
+        "golang.org/x/tools/go/analysis/passes/tests"
+        "golang.org/x/tools/go/analysis/passes/timeformat"
+        "golang.org/x/tools/go/analysis/passes/unmarshal"
+        "golang.org/x/tools/go/analysis/passes/unreachable"
+        "golang.org/x/tools/go/analysis/passes/unsafeptr"
+        "golang.org/x/tools/go/analysis/passes/unusedresult"
+        "golang.org/x/tools/go/analysis/passes/unusedwrite"
+        "golang.org/x/tools/go/analysis/passes/usesgenerics"
+        "honnef.co/go/tools/staticcheck"
+)
+
+func main() <span class="cov0" title="0">{
+        analyzers := append(standardAnalyzers(), staticCheckAnalyzers()...)
+        analyzers = append(analyzers, bodyclose.Analyzer)
+        analyzers = append(analyzers, asciicheck.NewAnalyzer())
+        analyzers = append(analyzers, exitonmain.ExitOnMainAnalyzer)
+        multichecker.Main(analyzers...)
+}</span>
+
+func standardAnalyzers() []*analysis.Analyzer <span class="cov8" title="1">{
+        return []*analysis.Analyzer{
+                appends.Analyzer,
+                asmdecl.Analyzer,
+                assign.Analyzer,
+                atomic.Analyzer,
+                atomicalign.Analyzer,
+                bools.Analyzer,
+                buildssa.Analyzer,
+                buildtag.Analyzer,
+                cgocall.Analyzer,
+                composite.Analyzer,
+                copylock.Analyzer,
+                ctrlflow.Analyzer,
+                deepequalerrors.Analyzer,
+                defers.Analyzer,
+                directive.Analyzer,
+                errorsas.Analyzer,
+                fieldalignment.Analyzer,
+                findcall.Analyzer,
+                framepointer.Analyzer,
+                httpmux.Analyzer,
+                httpresponse.Analyzer,
+                ifaceassert.Analyzer,
+                inspect.Analyzer,
+                loopclosure.Analyzer,
+                lostcancel.Analyzer,
+                nilfunc.Analyzer,
+                nilness.Analyzer,
+                pkgfact.Analyzer,
+                printf.Analyzer,
+                reflectvaluecompare.Analyzer,
+                shadow.Analyzer,
+                shift.Analyzer,
+                sigchanyzer.Analyzer,
+                slog.Analyzer,
+                sortslice.Analyzer,
+                stdmethods.Analyzer,
+                stdversion.Analyzer,
+                stringintconv.Analyzer,
+                structtag.Analyzer,
+                testinggoroutine.Analyzer,
+                tests.Analyzer,
+                timeformat.Analyzer,
+                unmarshal.Analyzer,
+                unreachable.Analyzer,
+                unsafeptr.Analyzer,
+                unusedresult.Analyzer,
+                unusedwrite.Analyzer,
+                usesgenerics.Analyzer,
+        }
+}</span>
+
+func staticCheckAnalyzers() []*analysis.Analyzer <span class="cov8" title="1">{
+        var checks []*analysis.Analyzer
+        for _, v := range staticcheck.Analyzers </span><span class="cov8" title="1">{
+                if strings.HasPrefix(v.Analyzer.Name, "SA") || v.Analyzer.Name == "U1000" </span><span class="cov8" title="1">{
+                        checks = append(checks, v.Analyzer)
+                }</span>
+        }
+        <span class="cov8" title="1">return checks</span>
+}
+</pre>
+		
+		<pre class="file" id="file1" style="display: none">// Package exitonmain содержит анализатор, который запрещает использовать os.Exit() в методе main пакета main.
+// Он не содержит никаких флагов. Работает как есть.
+package exitonmain
+
+import (
+        "go/ast"
+        "go/types"
+
+        "golang.org/x/tools/go/analysis"
+        "golang.org/x/tools/go/types/typeutil"
+)
+
+var ExitOnMainAnalyzer = &amp;analysis.Analyzer{
+        Name: "exitonmain",
+        Doc:  "check for call os.Exit() on func main() in packet main",
+        Run:  run,
+}
+
+func run(pass *analysis.Pass) (any, error) <span class="cov8" title="1">{
+        isExit := func(v *ast.CallExpr) bool </span><span class="cov8" title="1">{
+                return IsFunctionNamed(typeutil.StaticCallee(pass.TypesInfo, v), "os", "Exit")
+        }</span>
+
+        <span class="cov8" title="1">if pass.Pkg.Name() != "main" </span><span class="cov8" title="1">{
+                return nil, nil
+        }</span>
+
+        <span class="cov8" title="1">for _, file := range pass.Files </span><span class="cov8" title="1">{
+                inMain := 0
+                ast.Inspect(file, func(node ast.Node) bool </span><span class="cov8" title="1">{
+                        if inMain == 0 </span><span class="cov8" title="1">{
+                                switch x := node.(type) </span>{
+                                case *ast.FuncDecl:<span class="cov8" title="1">
+                                        if x.Name.Name == "main" </span><span class="cov8" title="1">{
+                                                inMain++
+                                        }</span> else<span class="cov8" title="1"> {
+                                                return false
+                                        }</span>
+                                }
+                                <span class="cov8" title="1">return true</span>
+                        }
+                        <span class="cov8" title="1">if node == nil </span><span class="cov8" title="1">{
+                                inMain--
+                                return true
+                        }</span>
+                        <span class="cov8" title="1">inMain++
+                        switch x := node.(type) </span>{
+                        case *ast.ExprStmt:<span class="cov8" title="1">
+                                if call, ok := x.X.(*ast.CallExpr); ok </span><span class="cov8" title="1">{
+                                        if isExit(call) </span><span class="cov8" title="1">{
+                                                pass.Reportf(call.Pos(), `Call os.Exit on function main of package main`)
+                                        }</span>
+                                }
+                        case *ast.DeferStmt:<span class="cov8" title="1">
+                                if isExit(x.Call) </span><span class="cov8" title="1">{
+                                        pass.Reportf(x.Call.Pos(), `Call os.Exit on function main of package main`)
+                                }</span>
+                        case *ast.GoStmt:<span class="cov8" title="1">
+                                if isExit(x.Call) </span><span class="cov8" title="1">{
+                                        pass.Reportf(x.Call.Pos(), `Call os.Exit on function main of package main`)
+                                }</span>
+                        }
+                        <span class="cov8" title="1">return true</span>
+                })
+        }
+        <span class="cov8" title="1">return nil, nil</span>
+}
+
+func IsFunctionNamed(f *types.Func, pkgPath string, names ...string) bool <span class="cov8" title="1">{
+        if f == nil </span><span class="cov0" title="0">{
+                return false
+        }</span>
+        <span class="cov8" title="1">if f.Pkg() == nil || f.Pkg().Path() != pkgPath </span><span class="cov0" title="0">{
+                return false
+        }</span>
+        <span class="cov8" title="1">if f.Type().(*types.Signature).Recv() != nil </span><span class="cov0" title="0">{
+                return false
+        }</span>
+        <span class="cov8" title="1">for _, n := range names </span><span class="cov8" title="1">{
+                if f.Name() == n </span><span class="cov8" title="1">{
+                        return true
+                }</span>
+        }
+        <span class="cov0" title="0">return false</span>
+}
+</pre>
+		
+		<pre class="file" id="file2" style="display: none">// Package client содержит реализацию клиента к коллектору метрик.
+// Создаётся с использованием NewClient(). Запускается методом Run().
+// При старте запускает два параллельных цикла. Один собирает метрики раз в PoolInterval секунд.
+// Второй цикл отсылает собранные в последний раз метрики коллектору раз в ReportInterval секунд.
+package client
+
+import (
+        "context"
+        "math/rand"
+        "sync"
+        "time"
+
+        "github.com/kosalnik/metrics/internal/config"
+        "github.com/kosalnik/metrics/internal/log"
+        "github.com/kosalnik/metrics/internal/metric"
+        "github.com/kosalnik/metrics/internal/models"
+        "golang.org/x/sync/errgroup"
+)
+
+type Client struct {
+        sender    Sender
+        config    *config.Agent
+        gauge     map[string]float64
+        pollCount int64
+        mu        sync.Mutex
+}
+
+func NewClient(ctx context.Context, config *config.Agent) *Client <span class="cov0" title="0">{
+        var sender Sender
+        if config.GRPC </span><span class="cov0" title="0">{
+                log.Info().Msg("Activate GRPC Collector")
+                sender = NewGRPCSender(ctx, config.CollectorAddress)
+        }</span> else<span class="cov0" title="0"> {
+                log.Info().Msg("Activate REST Collector")
+                sender = NewSenderRest(config)
+        }</span>
+        <span class="cov0" title="0">return &amp;Client{
+                config: config,
+                sender: NewSenderPool(
+                        ctx,
+                        sender,
+                        int(config.RateLimit),
+                ),
+        }</span>
+}
+
+func (c *Client) Run(ctx context.Context) error <span class="cov0" title="0">{
+        g := errgroup.Group{}
+        g.Go(func() error </span><span class="cov0" title="0">{
+                return c.RunMetricsSender(ctx)
+        }</span>)
+        <span class="cov0" title="0">g.Go(func() error </span><span class="cov0" title="0">{
+                return c.RunMetricsPoller(ctx)
+        }</span>)
+        <span class="cov0" title="0">return g.Wait()</span>
+}
+
+// RunMetricsSender Запустить процесс периодической отправки метрик в коллектор
+func (c *Client) RunMetricsSender(ctx context.Context) error <span class="cov0" title="0">{
+        log.Info().
+                Int64("Report interval", c.config.ReportInterval).
+                Str("Collector address", c.config.CollectorAddress).
+                Msg("Running agent")
+        return c.push(ctx)
+}</span>
+
+// RunMetricsPoller Запустить процесс периодического сбора метрик
+func (c *Client) RunMetricsPoller(ctx context.Context) error <span class="cov0" title="0">{
+        log.Info().
+                Int64("Poll interval", c.config.PollInterval).
+                Msg("Running metrics poll process")
+        return c.poll(ctx)
+}</span>
+
+func (c *Client) Shutdown(ctx context.Context) <span class="cov0" title="0">{
+        log.Info().Msg("Shutdown service Client")
+        if err := c.sender.SendBatch(ctx, c.collectMetrics()); err != nil </span><span class="cov0" title="0">{
+                log.Error().Err(err).Msg("fail push")
+        }</span>
+        <span class="cov0" title="0">log.Info().Msg("Shutdown service Client completed")</span>
+}
+
+func (c *Client) push(ctx context.Context) error <span class="cov0" title="0">{
+        tick := time.NewTicker(time.Duration(c.config.ReportInterval) * time.Second)
+        defer tick.Stop()
+        for </span><span class="cov0" title="0">{
+                select </span>{
+                case &lt;-ctx.Done():<span class="cov0" title="0">
+                        return ctx.Err()</span>
+                case &lt;-tick.C:<span class="cov0" title="0">
+                        log.Info().Msg("Push")
+                        if err := c.sender.SendBatch(ctx, c.collectMetrics()); err != nil </span><span class="cov0" title="0">{
+                                log.Error().Err(err).Msg("fail push")
+                        }</span>
+                }
+        }
+}
+
+func (c *Client) collectMetrics() []models.Metrics <span class="cov0" title="0">{
+        c.mu.Lock()
+        defer c.mu.Unlock()
+
+        list := make([]models.Metrics, len(c.gauge)+2)
+        i := 0
+        if c.gauge != nil </span><span class="cov0" title="0">{
+                for k, v := range c.gauge </span><span class="cov0" title="0">{
+                        kk := k
+                        vv := v
+                        list[i] = models.Metrics{ID: kk, MType: models.MGauge, Value: vv}
+                        i++
+                }</span>
+        }
+
+        <span class="cov0" title="0">vv := c.pollCount
+        list[i] = models.Metrics{ID: "PollCount", MType: models.MCounter, Delta: vv}
+
+        rv := rand.Float64()
+        list[i+1] = models.Metrics{ID: "RandomValue", MType: models.MGauge, Value: rv}
+
+        return list</span>
+}
+
+func (c *Client) poll(ctx context.Context) error <span class="cov0" title="0">{
+        tick := time.NewTicker(time.Duration(c.config.PollInterval) * time.Second)
+        defer tick.Stop()
+        for </span><span class="cov0" title="0">{
+                select </span>{
+                case &lt;-ctx.Done():<span class="cov0" title="0">
+                        return ctx.Err()</span>
+                case &lt;-tick.C:<span class="cov0" title="0">
+                        if err := c.pollMetrics(ctx); err != nil </span><span class="cov0" title="0">{
+                                log.Error().Err(err).Msg("poll error")
+                        }</span>
+                }
+        }
+}
+
+func (c *Client) pollMetrics(ctx context.Context) error <span class="cov0" title="0">{
+        var err error
+        c.mu.Lock()
+        defer c.mu.Unlock()
+        c.gauge, err = metric.GetMetrics(ctx)
+        if err != nil </span><span class="cov0" title="0">{
+                return err
+        }</span>
+        <span class="cov0" title="0">c.pollCount = c.pollCount + 1
+        log.Debug().Int64("count", c.pollCount).Msg("PollCount")
+
+        return nil</span>
+}
+</pre>
+		
+		<pre class="file" id="file3" style="display: none">package client
+
+import (
+        "io"
+        "net/http"
+)
+
+type HttpClientWrapper struct {
+        origin   *http.Client
+        mutators []Mutator
+}
+
+var _ HttpSender = &amp;HttpClientWrapper{}
+
+type HttpClientWrapperOpt = func(c *HttpClientWrapper)
+
+func NewHttpClient(opts ...HttpClientWrapperOpt) *HttpClientWrapper <span class="cov0" title="0">{
+        c := &amp;HttpClientWrapper{
+                origin: &amp;http.Client{},
+        }
+        for _, opt := range opts </span><span class="cov0" title="0">{
+                opt(c)
+        }</span>
+        <span class="cov0" title="0">return c</span>
+}
+
+func (h HttpClientWrapper) Do(req *http.Request) (*http.Response, error) <span class="cov0" title="0">{
+        req, err := h.applyMutators(req)
+        if err != nil </span><span class="cov0" title="0">{
+                return nil, err
+        }</span>
+        <span class="cov0" title="0">return h.origin.Do(req)</span>
+}
+
+func (h HttpClientWrapper) Post(url, contentType string, body io.Reader) (resp *http.Response, err error) <span class="cov0" title="0">{
+        req, err := http.NewRequest("POST", url, body)
+        if err != nil </span><span class="cov0" title="0">{
+                return nil, err
+        }</span>
+        <span class="cov0" title="0">req.Header.Set("Content-Type", contentType)
+        return h.Do(req)</span>
+}
+
+func (h HttpClientWrapper) applyMutators(req *http.Request) (*http.Request, error) <span class="cov0" title="0">{
+        var err error
+        for _, m := range h.mutators </span><span class="cov0" title="0">{
+                req, err = m(req)
+                if err != nil </span><span class="cov0" title="0">{
+                        return nil, err
+                }</span>
+        }
+        <span class="cov0" title="0">return req, nil</span>
+}
+
+type Mutator func(req *http.Request) (*http.Request, error)
+
+func WithMutators(m ...Mutator) HttpClientWrapperOpt <span class="cov0" title="0">{
+        return func(c *HttpClientWrapper) </span><span class="cov0" title="0">{
+                c.mutators = m
+        }</span>
+}
+</pre>
+		
+		<pre class="file" id="file4" style="display: none">package client
+
+import (
+        "context"
+
+        "github.com/kosalnik/metrics/internal/log"
+        "github.com/kosalnik/metrics/internal/models"
+        pb "github.com/kosalnik/metrics/pkg/metrics"
+        "google.golang.org/grpc"
+        "google.golang.org/grpc/credentials/insecure"
+)
+
+type GRPCSender struct {
+        client pb.MetricsClient
+}
+
+func NewGRPCSender(ctx context.Context, addr string) *GRPCSender <span class="cov0" title="0">{
+        var conn *grpc.ClientConn
+        var err error
+        log.Info().Str("addr", addr).Msg("Dial grpc client")
+        conn, err = grpc.NewClient(addr, grpc.WithTransportCredentials(insecure.NewCredentials()))
+        if err != nil </span><span class="cov0" title="0">{
+                log.Fatal().Err(err).Msg("fail grpc connect")
+        }</span>
+        <span class="cov0" title="0">go func() </span><span class="cov0" title="0">{
+                defer conn.Close()
+                &lt;-ctx.Done()
+        }</span>()
+        <span class="cov0" title="0">return &amp;GRPCSender{client: pb.NewMetricsClient(conn)}</span>
+}
+
+func (g *GRPCSender) SendGauge(k string, v float64) <span class="cov0" title="0">{
+        res, err := g.client.AddGauge(context.Background(), &amp;pb.MetricsItem{Value: &amp;v, Type: pb.MType_GAUGE, Id: k})
+        if err != nil </span><span class="cov0" title="0">{
+                log.Error().Str("key", k).Float64("val", v).Err(err).Msg("send gauge. error")
+        }</span>
+        <span class="cov0" title="0">if res.Error != "" </span><span class="cov0" title="0">{
+                log.Error().Str("key", k).Float64("val", v).Str("err", res.Error).Msg("send gauge. response")
+        }</span>
+}
+
+func (g *GRPCSender) SendCounter(k string, v int64) <span class="cov0" title="0">{
+        res, err := g.client.AddCounter(context.Background(), &amp;pb.MetricsItem{Delta: &amp;v, Type: pb.MType_GAUGE, Id: k})
+        if err != nil </span><span class="cov0" title="0">{
+                log.Error().Str("key", k).Int64("val", v).Err(err).Msg("send counter. error")
+        }</span>
+        <span class="cov0" title="0">if res.Error != "" </span><span class="cov0" title="0">{
+                log.Error().Str("key", k).Int64("val", v).Str("err", res.Error).Msg("send counter. response")
+        }</span>
+}
+
+func (g *GRPCSender) SendBatch(ctx context.Context, list []models.Metrics) error <span class="cov0" title="0">{
+        req := pb.MetricsList{}
+        for i := range list </span><span class="cov0" title="0">{
+                v := list[i]
+                switch v.MType </span>{
+                case models.MGauge:<span class="cov0" title="0">
+                        req.Items = append(req.Items, &amp;pb.MetricsItem{Value: &amp;v.Value, Id: v.ID, Type: pb.MType_GAUGE})</span>
+                case models.MCounter:<span class="cov0" title="0">
+                        req.Items = append(req.Items, &amp;pb.MetricsItem{Delta: &amp;v.Delta, Id: v.ID, Type: pb.MType_COUNTER})</span>
+                }
+        }
+        <span class="cov0" title="0">if len(req.Items) == 0 </span><span class="cov0" title="0">{
+                return nil
+        }</span>
+        <span class="cov0" title="0">res, err := g.client.AddBatch(ctx, &amp;req)
+        if err != nil </span><span class="cov0" title="0">{
+                log.Error().Any("data", list).Err(err).Msg("send batch. error")
+                return err
+        }</span>
+        <span class="cov0" title="0">if res.Error != "" </span><span class="cov0" title="0">{
+                log.Error().Any("data", list).Str("err", res.Error).Msg("send batch. response")
+        }</span>
+        <span class="cov0" title="0">return nil</span>
+}
+
+var _ Sender = &amp;GRPCSender{}
+</pre>
+		
+		<pre class="file" id="file5" style="display: none">package client
+
+import (
+        "context"
+
+        "github.com/kosalnik/metrics/internal/log"
+        "github.com/kosalnik/metrics/internal/models"
+)
+
+type SenderPool struct {
+        client Sender
+        jobs   chan func()
+}
+
+var _ Sender = &amp;SenderPool{}
+
+func NewSenderPool(ctx context.Context, client Sender, num int) *SenderPool <span class="cov8" title="1">{
+        p := &amp;SenderPool{
+                client: client,
+                jobs:   make(chan func()),
+        }
+
+        for w := 1; w &lt;= int(num); w++ </span><span class="cov8" title="1">{
+                log.Info().Int("id", w).Msg("Start worker")
+                go p.worker(p.jobs)
+        }</span>
+
+        <span class="cov8" title="1">go func() </span><span class="cov8" title="1">{
+                &lt;-ctx.Done()
+                close(p.jobs)
+        }</span>()
+
+        <span class="cov8" title="1">return p</span>
+}
+
+func (p *SenderPool) Shutdown(_ context.Context) {<span class="cov0" title="0">
+}</span>
+
+func (p *SenderPool) SendGauge(k string, v float64) <span class="cov0" title="0">{
+        p.jobs &lt;- func() </span><span class="cov0" title="0">{
+                p.client.SendGauge(k, v)
+        }</span>
+}
+
+func (p *SenderPool) SendCounter(k string, v int64) <span class="cov0" title="0">{
+        p.jobs &lt;- func() </span><span class="cov0" title="0">{
+                p.client.SendCounter(k, v)
+        }</span>
+}
+
+func (p *SenderPool) SendBatch(ctx context.Context, list []models.Metrics) error <span class="cov8" title="1">{
+        log.Debug().Msg("Push job")
+        p.jobs &lt;- func() </span><span class="cov8" title="1">{
+                if err := p.client.SendBatch(ctx, list); err != nil </span><span class="cov0" title="0">{
+                        log.Error().Err(err).Msg("Send batch failed")
+                }</span>
+        }
+
+        <span class="cov8" title="1">return nil</span>
+}
+
+func (*SenderPool) worker(jobs &lt;-chan func()) <span class="cov8" title="1">{
+        for f := range jobs </span><span class="cov8" title="1">{
+                log.Debug().Msg("worker receive job")
+                f()
+        }</span>
+        <span class="cov0" title="0">log.Info().Msg("Stop worker")</span>
+}
+</pre>
+		
+		<pre class="file" id="file6" style="display: none">package client
+
+import (
+        "bytes"
+        "context"
+        "crypto/rand"
+        "encoding/json"
+        "fmt"
+        "net/http"
+
+        "github.com/kosalnik/metrics/internal/crypt"
+        "github.com/kosalnik/metrics/internal/log"
+
+        "github.com/kosalnik/metrics/internal/config"
+        "github.com/kosalnik/metrics/internal/models"
+)
+
+type SenderRest struct {
+        client *HttpClientWrapper
+        config *config.Agent
+}
+
+func NewSenderRest(config *config.Agent) Sender <span class="cov0" title="0">{
+        mutators := []Mutator{
+                SetRealIPMutator(),
+                crypt.NewSignMutator([]byte(config.Hash.Key)),
+        }
+        if config.PublicKey != nil </span><span class="cov0" title="0">{
+                mutators = append(mutators, crypt.NewCipherRequestMutator(crypt.NewEncoder(config.PublicKey, rand.Reader)))
+        }</span>
+        <span class="cov0" title="0">return &amp;SenderRest{
+                client: NewHttpClient(WithMutators(mutators...)),
+                config: config,
+        }</span>
+}
+
+func (c *SenderRest) SendGauge(k string, v float64) <span class="cov0" title="0">{
+        m := models.Metrics{
+                ID:    k,
+                MType: models.MGauge,
+                Value: v,
+        }
+        data, err := json.Marshal(m)
+        if err != nil </span><span class="cov0" title="0">{
+                log.Error().Str("key", k).Float64("val", v).Err(err).Msg("send gauge. fail marshal")
+                return
+        }</span>
+        <span class="cov0" title="0">body := bytes.NewReader(data)
+        url := fmt.Sprintf("http://%s/update/", c.config.CollectorAddress)
+        req, err := http.NewRequest(http.MethodPost, url, body)
+        if err != nil </span><span class="cov0" title="0">{
+                log.Error().Str("key", k).Float64("val", v).Err(err).Msg("send gauge. fail make request")
+                return
+        }</span>
+        <span class="cov0" title="0">req.Header.Set("Accept-Encoding", "gzip, deflate")
+        req.Header.Set("Content-Type", "application/json")
+        r, err := c.client.Do(req)
+        if err != nil </span><span class="cov0" title="0">{
+                log.Error().Str("key", k).Float64("val", v).Err(err).Msg("send gauge. fail post")
+                return
+        }</span>
+        <span class="cov0" title="0">defer func() </span><span class="cov0" title="0">{
+                if err := r.Body.Close(); err != nil </span><span class="cov0" title="0">{
+                        log.Error().Err(err).Msg("fail close body.")
+                }</span>
+        }()
+}
+
+func (c *SenderRest) SendCounter(k string, v int64) <span class="cov0" title="0">{
+        vv := float64(v)
+        m := models.Metrics{
+                ID:    k,
+                MType: models.MCounter,
+                Delta: v,
+                Value: vv,
+        }
+        data, err := json.Marshal(m)
+        if err != nil </span><span class="cov0" title="0">{
+                log.Error().Str("key", k).Int64("val", v).Err(err).Msg("send counter. fail marshal")
+                return
+        }</span>
+        <span class="cov0" title="0">body := bytes.NewReader(data)
+        url := fmt.Sprintf("http://%s/update/", c.config.CollectorAddress)
+        req, err := http.NewRequest(http.MethodPost, url, body)
+        if err != nil </span><span class="cov0" title="0">{
+                log.Error().Str("key", k).Int64("val", v).Err(err).Msg("send gauge. fail make request")
+                return
+        }</span>
+        <span class="cov0" title="0">req.Header.Set("Accept-Encoding", "gzip, deflate")
+        req.Header.Set("Content-Type", "application/json")
+        r, err := c.client.Do(req)
+        log.Info().Str("url", url).Str("body", string(data)).Msg("send counter")
+        if err != nil </span><span class="cov0" title="0">{
+                log.Error().Err(err).Msg("Fail push")
+                return
+        }</span>
+        <span class="cov0" title="0">defer func() </span><span class="cov0" title="0">{
+                if err := r.Body.Close(); err != nil </span><span class="cov0" title="0">{
+                        log.Error().Err(err).Msg("fail close body")
+                }</span>
+        }()
+}
+
+func (c *SenderRest) SendBatch(ctx context.Context, list []models.Metrics) error <span class="cov0" title="0">{
+        if len(list) == 0 </span><span class="cov0" title="0">{
+                return nil
+        }</span>
+        <span class="cov0" title="0">data, err := json.Marshal(list)
+        if err != nil </span><span class="cov0" title="0">{
+                log.Error().Any("list", list).Err(err).Msg("fail send batch. fail marshal")
+
+                return err
+        }</span>
+        <span class="cov0" title="0">body := bytes.NewReader(data)
+        url := fmt.Sprintf("http://%s/updates/", c.config.CollectorAddress)
+        req, err := http.NewRequestWithContext(ctx, http.MethodPost, url, body)
+        if err != nil </span><span class="cov0" title="0">{
+                log.Error().Err(err).Msg("send batch. fail make request")
+
+                return err
+        }</span>
+        <span class="cov0" title="0">req.Header.Set("Accept-Encoding", "gzip, deflate")
+        req.Header.Set("Content-Type", "application/json")
+        r, err := c.client.Do(req)
+        log.Info().Str("url", url).Str("body", string(data)).Msg("send counter")
+        if err != nil </span><span class="cov0" title="0">{
+                log.Error().Err(err).Msg("Fail push")
+
+                return err
+        }</span>
+        <span class="cov0" title="0">defer func() </span><span class="cov0" title="0">{
+                if err := r.Body.Close(); err != nil </span><span class="cov0" title="0">{
+                        log.Error().Err(err).Msg("fail close body")
+                }</span>
+        }()
+
+        <span class="cov0" title="0">return nil</span>
+}
+</pre>
+		
+		<pre class="file" id="file7" style="display: none">package client
+
+import (
+        "bytes"
+        "context"
+        "encoding/json"
+        "fmt"
+        "net/http"
+
+        "github.com/kosalnik/metrics/internal/log"
+        "github.com/kosalnik/metrics/internal/models"
+
+        "github.com/kosalnik/metrics/internal/config"
+)
+
+type SenderSimple struct {
+        client *http.Client
+        config *config.Agent
+}
+
+func NewSenderSimple(config *config.Agent) Sender <span class="cov0" title="0">{
+        return &amp;SenderSimple{
+                client: http.DefaultClient,
+                config: config,
+        }
+}</span>
+
+func (c *SenderSimple) SendGauge(k string, v float64) <span class="cov0" title="0">{
+        r, err := c.client.Post(fmt.Sprintf("http://%s/update/gauge/%s/%v", c.config.CollectorAddress, k, v), "text/plain", nil)
+        if err != nil </span><span class="cov0" title="0">{
+                log.Error().Err(err).Msg("fail push")
+                return
+        }</span>
+        <span class="cov0" title="0">defer func() </span><span class="cov0" title="0">{
+                if err := r.Body.Close(); err != nil </span><span class="cov0" title="0">{
+                        log.Error().Err(err).Msg("fail close body")
+                }</span>
+        }()
+}
+
+func (c *SenderSimple) SendCounter(k string, v int64) <span class="cov0" title="0">{
+        r, err := c.client.Post(fmt.Sprintf("http://%s/update/counter/%s/%v", c.config.CollectorAddress, k, v), "text/plain", nil)
+        if err != nil </span><span class="cov0" title="0">{
+                log.Error().Err(err).Msg("Fail push")
+                return
+        }</span>
+        <span class="cov0" title="0">defer func() </span><span class="cov0" title="0">{
+                if err := r.Body.Close(); err != nil </span><span class="cov0" title="0">{
+                        log.Error().Err(err).Msg("fail close body")
+                }</span>
+        }()
+}
+
+func (c *SenderSimple) SendBatch(ctx context.Context, list []models.Metrics) error <span class="cov0" title="0">{
+        if len(list) == 0 </span><span class="cov0" title="0">{
+                return nil
+        }</span>
+        <span class="cov0" title="0">data, err := json.Marshal(list)
+        if err != nil </span><span class="cov0" title="0">{
+                log.Error().Any("list", list).Err(err).Msg("fail send batch. fail marshal")
+
+                return err
+        }</span>
+        <span class="cov0" title="0">body := bytes.NewReader(data)
+        url := fmt.Sprintf("http://%s/updates/", c.config.CollectorAddress)
+        req, err := http.NewRequestWithContext(ctx, http.MethodPost, url, body)
+        if err != nil </span><span class="cov0" title="0">{
+                log.Error().Err(err).Msg("send batch. fail make request")
+
+                return err
+        }</span>
+        <span class="cov0" title="0">req.Header.Set("Accept-Encoding", "gzip, deflate")
+        req.Header.Set("Content-Type", "application/json")
+        r, err := c.client.Do(req)
+        log.Info().Str("url", url).Str("body", string(data)).Msg("send counter")
+        if err != nil </span><span class="cov0" title="0">{
+                log.Error().Err(err).Msg("Fail push")
+
+                return err
+        }</span>
+        <span class="cov0" title="0">defer func() </span><span class="cov0" title="0">{
+                if err := r.Body.Close(); err != nil </span><span class="cov0" title="0">{
+                        log.Error().Err(err).Msg("fail close body")
+                }</span>
+        }()
+
+        <span class="cov0" title="0">return nil</span>
+}
+</pre>
+		
+		<pre class="file" id="file8" style="display: none">package client
+
+import (
+        "net/http"
+
+        "github.com/kosalnik/metrics/internal/util"
+)
+
+var xRealIP = http.CanonicalHeaderKey("X-Real-IP")
+
+func SetRealIPMutator() func(r *http.Request) (*http.Request, error) <span class="cov0" title="0">{
+        return func(request *http.Request) (*http.Request, error) </span><span class="cov0" title="0">{
+                myIP, err := util.GetMyHostIP()
+                if err != nil </span><span class="cov0" title="0">{
+                        return nil, err
+                }</span>
+                <span class="cov0" title="0">request.Header.Set(xRealIP, myIP.String())
+                return request, nil</span>
+        }
+}
+</pre>
+		
+		<pre class="file" id="file9" style="display: none">package backup
+
+import (
+        "context"
+        "encoding/json"
+        "os"
+
+        "github.com/kosalnik/metrics/internal/storage"
+)
+
+// Dump - Тип выполняет сохранение содержимого хранилища на диск.
+type Dump struct {
+        storage storage.Dumper
+        path    string
+}
+
+// NewDump возвращает тип Dump.
+// На вход ожидаются Storage и абсолютный путь до файла, в который нужно сохранять бекап
+func NewDump(storage storage.Dumper, path string) *Dump <span class="cov8" title="1">{
+        return &amp;Dump{
+                storage: storage,
+                path:    path,
+        }
+}</span>
+
+// Store - вызовом этого метода данные из Storage сохраняются на диск
+func (m *Dump) Store(ctx context.Context) error <span class="cov8" title="1">{
+        if m.path == "" </span><span class="cov0" title="0">{
+                return nil
+        }</span>
+        <span class="cov8" title="1">f, err := os.CreateTemp(os.TempDir(), "backup")
+        if err != nil </span><span class="cov0" title="0">{
+                return err
+        }</span>
+        <span class="cov8" title="1">savePath := f.Name()
+        b, err := m.storage.GetAll(ctx)
+        if err != nil </span><span class="cov0" title="0">{
+                return err
+        }</span>
+        <span class="cov8" title="1">d, err := json.Marshal(Backup{Data: b})
+        if err != nil </span><span class="cov0" title="0">{
+                return err
+        }</span>
+        <span class="cov8" title="1">if _, err := f.Write(d); err != nil </span><span class="cov0" title="0">{
+                return err
+        }</span>
+        <span class="cov8" title="1">if err := f.Close(); err != nil </span><span class="cov0" title="0">{
+                return err
+        }</span>
+        <span class="cov8" title="1">if err := os.Rename(savePath, m.path); err != nil </span><span class="cov0" title="0">{
+                return err
+        }</span>
+        <span class="cov8" title="1">return nil</span>
+}
+</pre>
+		
+		<pre class="file" id="file10" style="display: none">package backup
+
+import (
+        "context"
+        "time"
+
+        "github.com/kosalnik/metrics/internal/log"
+        "github.com/kosalnik/metrics/internal/models"
+        "github.com/kosalnik/metrics/internal/storage"
+)
+
+type Dumper interface {
+        Store(ctx context.Context) error
+}
+
+type Recoverer interface {
+        Recover(ctx context.Context) error
+}
+
+type Storage interface {
+        storage.Dumper
+        storage.BatchInserter
+        storage.UpdateAwarer
+}
+
+type Backup struct {
+        Data []models.Metrics
+}
+
+// BackupManager - структура управляющая бекапом и восстановлением из бекапа.
+type BackupManager struct {
+        dump           Dumper
+        recover        Recoverer
+        storage        Storage
+        lastBackup     time.Time
+        backupInterval time.Duration
+}
+
+// NewBackupManager - создаёт BackupManager с конфигурацией config.Backup.
+// На вход принимает хранилище с интерфейсом Storage и настройки бекапа.
+func NewBackupManager(s Storage, cfg Config) (*BackupManager, error) <span class="cov8" title="1">{
+        if cfg.FileStoragePath == "" </span><span class="cov0" title="0">{
+                return nil, nil
+        }</span>
+        <span class="cov8" title="1">var d *Dump
+        var r *Recover
+        if cfg.StoreInterval &gt; 0 </span><span class="cov8" title="1">{
+                d = NewDump(s, cfg.FileStoragePath)
+        }</span>
+        <span class="cov8" title="1">if cfg.Restore </span><span class="cov8" title="1">{
+                r = NewRecover(s, cfg.FileStoragePath)
+        }</span>
+        <span class="cov8" title="1">if d == nil &amp;&amp; r == nil </span><span class="cov0" title="0">{
+                return nil, nil
+        }</span>
+        <span class="cov8" title="1">return &amp;BackupManager{
+                dump:           d,
+                recover:        r,
+                storage:        s,
+                backupInterval: time.Duration(cfg.StoreInterval) * time.Second,
+                lastBackup:     time.Now(),
+        }, nil</span>
+}
+
+func (m *BackupManager) BackupLoop(ctx context.Context) <span class="cov8" title="1">{
+        if m == nil || m.dump == nil || m.backupInterval == 0 </span><span class="cov0" title="0">{
+                log.Info().Msg("schedule backup skipped")
+                return
+        }</span>
+
+        <span class="cov8" title="1">tick := time.NewTicker(m.backupInterval)
+        defer tick.Stop()
+
+        for </span><span class="cov8" title="1">{
+                select </span>{
+                case &lt;-ctx.Done():<span class="cov8" title="1">
+                        log.Info().Msg("backup loop: context done")
+                        return</span>
+                case &lt;-tick.C:<span class="cov8" title="1">
+                        if m.lastBackup.Equal(m.storage.UpdatedAt()) </span><span class="cov0" title="0">{
+                                log.Debug().Msg("backup loop: no changes, skip backup")
+                                continue</span>
+                        }
+                        <span class="cov8" title="1">log.Info().Msg("backup loop: store")
+                        if err := m.Store(ctx); err != nil </span><span class="cov0" title="0">{
+                                log.Error().Err(err).Msg("Fail backup")
+                        }</span>
+                }
+        }
+}
+
+func (m *BackupManager) Store(ctx context.Context) (err error) <span class="cov8" title="1">{
+        if m == nil || m.dump == nil </span><span class="cov0" title="0">{
+                log.Info().Msg("Store skipped")
+                return nil
+        }</span>
+        <span class="cov8" title="1">log.Info().Msg("Backup start")
+        defer func() </span><span class="cov8" title="1">{
+                if err != nil </span><span class="cov0" title="0">{
+                        log.Error().Err(err).Msg("Backup error")
+                }</span> else<span class="cov8" title="1"> {
+                        log.Info().Msg("Backup completed")
+                }</span>
+        }()
+        <span class="cov8" title="1">return m.dump.Store(ctx)</span>
+}
+
+// Recover - восстановить данные из бекапа.
+func (m *BackupManager) Recover(ctx context.Context) error <span class="cov8" title="1">{
+        if m == nil || m.recover == nil </span><span class="cov0" title="0">{
+                log.Info().Msg("recover skipped")
+                return nil
+        }</span>
+
+        <span class="cov8" title="1">log.Info().Msg("recover start")
+        return m.recover.Recover(ctx)</span>
+}
+</pre>
+		
+		<pre class="file" id="file11" style="display: none">package backup
+
+import (
+        "context"
+        "encoding/json"
+        "os"
+
+        "github.com/kosalnik/metrics/internal/log"
+        "github.com/kosalnik/metrics/internal/storage"
+)
+
+type Recover struct {
+        recover storage.BatchInserter
+        path    string
+}
+
+// NewRecover - создаст инстанс типа Recover, которую можно использовать для восстановления Storage из бекапа.
+// На вход подаётся объект реализующий интерфейс storage.BatchInserter и путь к файлу из которого нужно восстанавливать.
+func NewRecover(storage storage.BatchInserter, path string) *Recover <span class="cov8" title="1">{
+        return &amp;Recover{
+                recover: storage,
+                path:    path,
+        }
+}</span>
+
+// Recover - Восстановить Storage из бекапа.
+func (m *Recover) Recover(ctx context.Context) error <span class="cov8" title="1">{
+        if m == nil || m.path == "" </span><span class="cov8" title="1">{
+                log.Info().Msg("Recover skipped. No Path or Disabled")
+
+                return nil
+        }</span>
+        <span class="cov8" title="1">d, err := os.ReadFile(m.path)
+        if err != nil </span><span class="cov8" title="1">{
+                return err
+        }</span>
+        <span class="cov8" title="1">var b Backup
+        if err := json.Unmarshal(d, &amp;b); err != nil </span><span class="cov0" title="0">{
+                return err
+        }</span>
+        <span class="cov8" title="1">if len(b.Data) == 0 </span><span class="cov8" title="1">{
+                return nil
+        }</span>
+        <span class="cov8" title="1">if err := m.recover.UpsertAll(ctx, b.Data); err != nil </span><span class="cov0" title="0">{
+                return err
+        }</span>
+
+        <span class="cov8" title="1">return nil</span>
+}
+</pre>
+		
+		<pre class="file" id="file12" style="display: none">package config
+
+import (
+        "crypto/rsa"
+        "crypto/x509"
+        "encoding/pem"
+        "flag"
+        "fmt"
+        "os"
+        "strconv"
+)
+
+func ParseAgentFlags(args []string, c *Agent) error <span class="cov8" title="1">{
+        fs := flag.NewFlagSet(args[0], flag.ContinueOnError)
+        fs.SetOutput(os.Stdout)
+        fs.StringVar(&amp;c.CollectorAddress, "a", c.CollectorAddress, "address server endpoint")
+        fs.Int64Var(&amp;c.PollInterval, "p", c.PollInterval, "Pool interval (seconds)")
+        fs.Int64Var(&amp;c.ReportInterval, "r", c.ReportInterval, "Report interval (seconds)")
+        fs.Int64Var(&amp;c.RateLimit, "l", c.RateLimit, "Rate limit")
+        fs.StringVar(&amp;c.Hash.Key, "k", c.Hash.Key, "SHA256 Key")
+        publicKeyFile := fs.String("crypto-key", "", "Public Key")
+        _ = fs.String("config", "", "Config file")
+        _ = fs.String("c", "", "Config file (shorthand)")
+
+        var err error
+        if err = loadFromConfigFile(fs, c); err != nil </span><span class="cov0" title="0">{
+                return err
+        }</span>
+
+        <span class="cov8" title="1">if err = fs.Parse(args[1:]); err != nil </span><span class="cov0" title="0">{
+                return err
+        }</span>
+
+        <span class="cov8" title="1">if v := os.Getenv("PROFILING"); v != "" </span><span class="cov8" title="1">{
+                c.Profiling.Enabled, err = strconv.ParseBool(v)
+                if err != nil </span><span class="cov0" title="0">{
+                        return fmt.Errorf("PROFILING should be bool, got: %s : %w", v, err)
+                }</span>
+        }
+        <span class="cov8" title="1">if v := os.Getenv("ADDRESS"); v != "" </span><span class="cov8" title="1">{
+                c.CollectorAddress = v
+        }</span>
+        <span class="cov8" title="1">if v := os.Getenv("REPORT_INTERVAL"); v != "" </span><span class="cov8" title="1">{
+                c.ReportInterval, err = strconv.ParseInt(v, 10, 64)
+                if err != nil </span><span class="cov0" title="0">{
+                        return fmt.Errorf("REPORT_INTERVAL should be Int64, got: %s : %w", v, err)
+                }</span>
+        }
+        <span class="cov8" title="1">if v := os.Getenv("GRPC"); v != "" </span><span class="cov0" title="0">{
+                c.GRPC, err = strconv.ParseBool(v)
+                if err != nil </span><span class="cov0" title="0">{
+                        return fmt.Errorf("GRPC should be bool, got: %s : %w", v, err)
+                }</span>
+        }
+        <span class="cov8" title="1">if v := os.Getenv("RATE_LIMIT"); v != "" </span><span class="cov8" title="1">{
+                c.RateLimit, err = strconv.ParseInt(v, 10, 64)
+                if err != nil </span><span class="cov0" title="0">{
+                        return fmt.Errorf("RATE_LIMIT should be Int64, got: %s : %w", v, err)
+                }</span>
+        }
+        <span class="cov8" title="1">if v := os.Getenv("POLL_INTERVAL"); v != "" </span><span class="cov8" title="1">{
+                c.PollInterval, err = strconv.ParseInt(v, 10, 64)
+                if err != nil </span><span class="cov0" title="0">{
+                        return fmt.Errorf("POLL_INTERVAL should be Int64, got: %s : %w", v, err)
+                }</span>
+        }
+        <span class="cov8" title="1">if v := os.Getenv("KEY"); v != "" </span><span class="cov8" title="1">{
+                c.Hash.Key = v
+        }</span>
+        <span class="cov8" title="1">if v := os.Getenv("CRYPTO_KEY"); v != "" </span><span class="cov0" title="0">{
+                publicKeyFile = &amp;v
+        }</span>
+
+        <span class="cov8" title="1">if publicKeyFile != nil &amp;&amp; *publicKeyFile != "" </span><span class="cov0" title="0">{
+                publicKeyPEM, err := os.ReadFile(*publicKeyFile)
+                if err != nil </span><span class="cov0" title="0">{
+                        return fmt.Errorf("fail to read key: %w", err)
+                }</span>
+                <span class="cov0" title="0">publicKeyBlock, _ := pem.Decode(publicKeyPEM)
+                publicKey, err := x509.ParsePKIXPublicKey(publicKeyBlock.Bytes)
+                if err != nil </span><span class="cov0" title="0">{
+                        return fmt.Errorf("fail to parse key: %w", err)
+                }</span>
+                <span class="cov0" title="0">c.PublicKey = publicKey.(*rsa.PublicKey)</span>
+        }
+        <span class="cov8" title="1">return nil</span>
+}
+</pre>
+		
+		<pre class="file" id="file13" style="display: none">// Package config contains config.
+// Ну что тут сказать. В этом пакете находятся структуры конфигураций компонентов системы.
+package config
+
+import (
+        "crypto/rsa"
+        _ "embed"
+
+        "github.com/kosalnik/metrics/internal/backup"
+        "github.com/kosalnik/metrics/internal/crypt"
+        "github.com/kosalnik/metrics/internal/log"
+)
+
+const (
+        defaultServerBind       = ":8080"
+        defaultCollectorAddress = "127.0.0.1:8080"
+        defaultPollInterval     = 2
+        defaultReportInterval   = 10
+        defaultRateLimit        = 1
+)
+
+type Agent struct {
+        CollectorAddress string         `json:"address"`
+        GRPC             bool           `json:"grpc"`
+        PollInterval     int64          `json:"poll_interval"`
+        ReportInterval   int64          `json:"report_interval"`
+        PublicKey        *rsa.PublicKey `json:"crypto_key"`
+        RateLimit        int64          `json:"rate_limit"`
+        Hash             crypt.Config
+        Logger           log.Config
+        Profiling        Profiling
+}
+
+type Server struct {
+        Address       string          `json:"address"`
+        GRPCAddress   string          `json:"grpc_address"`
+        TrustedSubnet string          `json:"trusted_subnet"`
+        Backup        backup.Config   `json:"backup"`
+        PrivateKey    *rsa.PrivateKey `json:"crypto_key"`
+        Logger        log.Config
+        DB            DB
+        Hash          crypt.Config
+        Profiling     Profiling
+}
+
+type Profiling struct {
+        Enabled bool
+}
+
+type DB struct {
+        DSN string
+}
+
+func NewAgent() *Agent <span class="cov8" title="1">{
+        return &amp;Agent{
+                Profiling:        Profiling{},
+                Logger:           log.Config{Level: "info"},
+                CollectorAddress: defaultCollectorAddress,
+                PollInterval:     defaultPollInterval,
+                ReportInterval:   defaultReportInterval,
+                Hash:             crypt.Config{Key: ""},
+                RateLimit:        defaultRateLimit,
+        }
+}</span>
+
+func NewServer() *Server <span class="cov8" title="1">{
+        return &amp;Server{
+                Profiling: Profiling{},
+                Logger:    log.Config{Level: "info"},
+                Address:   defaultServerBind,
+                Backup:    backup.Config{},
+                Hash:      crypt.Config{Key: ""},
+        }
+}</span>
+</pre>
+		
+		<pre class="file" id="file14" style="display: none">package config
+
+import (
+        "encoding/json"
+        "flag"
+        "io"
+        "os"
+
+        "github.com/kosalnik/metrics/internal/log"
+)
+
+func loadFromJson(f io.Reader, c any) error <span class="cov8" title="1">{
+        b, err := io.ReadAll(f)
+        if err != nil </span><span class="cov0" title="0">{
+                return err
+        }</span>
+        <span class="cov8" title="1">if err := json.Unmarshal(b, c); err != nil </span><span class="cov8" title="1">{
+                return err
+        }</span>
+        <span class="cov8" title="1">return nil</span>
+}
+
+func loadFromConfigFile(fs *flag.FlagSet, c any) error <span class="cov8" title="1">{
+        var configFilePath string
+        fs.Visit(func(f *flag.Flag) </span><span class="cov0" title="0">{
+                if (f.Name == "config" || f.Name == "c") &amp;&amp; f.Value.String() != "" </span><span class="cov0" title="0">{
+                        configFilePath = f.Value.String()
+                }</span>
+        })
+        <span class="cov8" title="1">if v := os.Getenv("CONFIG"); v != "" </span><span class="cov0" title="0">{
+                configFilePath = v
+        }</span>
+        <span class="cov8" title="1">if configFilePath != "" </span><span class="cov0" title="0">{
+                log.Debug().Str("path", configFilePath).Msg("Load config from file")
+                fl, err := os.Open(configFilePath)
+                if err != nil </span><span class="cov0" title="0">{
+                        return err
+                }</span>
+                <span class="cov0" title="0">if err := loadFromJson(fl, c); err != nil </span><span class="cov0" title="0">{
+                        return err
+                }</span>
+        }
+        <span class="cov8" title="1">return nil</span>
+}
+</pre>
+		
+		<pre class="file" id="file15" style="display: none">package config
+
+import (
+        "crypto/x509"
+        "encoding/pem"
+        "flag"
+        "fmt"
+        "os"
+        "strconv"
+)
+
+const (
+        defaultAddress               = ":8080"
+        defaultStoreInterval         = 300
+        defaultBackupFileStoragePath = "/tmp/metrics-db.json"
+)
+
+func ParseServerFlags(args []string, c *Server) error <span class="cov8" title="1">{
+        fs := flag.NewFlagSet(args[0], flag.ContinueOnError)
+        fs.SetOutput(os.Stdout)
+        fs.StringVar(&amp;c.Address, "a", defaultAddress, "server endpoint (ip:port)")
+        fs.IntVar(&amp;c.Backup.StoreInterval, "i", defaultStoreInterval, "Store interval")
+        fs.StringVar(&amp;c.Backup.FileStoragePath, "f", defaultBackupFileStoragePath, "File storage path")
+        fs.BoolVar(&amp;c.Backup.Restore, "r", true, "Restore storage before start")
+        fs.StringVar(&amp;c.DB.DSN, "d", "", "Database DSN")
+        fs.StringVar(&amp;c.Hash.Key, "k", "", "SHA256 Key")
+        fs.StringVar(&amp;c.TrustedSubnet, "t", "", "Trusted Subnet")
+        privateKeyFile := fs.String("crypto-key", "", "Public Key")
+        _ = fs.String("config", "", "Config file")
+        _ = fs.String("c", "", "Config file (shorthand)")
+
+        var err error
+        if err = loadFromConfigFile(fs, c); err != nil </span><span class="cov0" title="0">{
+                return err
+        }</span>
+
+        <span class="cov8" title="1">if err := fs.Parse(args[1:]); err != nil </span><span class="cov0" title="0">{
+                return fmt.Errorf("fail to parse flags: %w", err)
+        }</span>
+        <span class="cov8" title="1">if v := os.Getenv("PROFILING"); v != "" </span><span class="cov8" title="1">{
+                c.Profiling.Enabled, err = strconv.ParseBool(v)
+                if err != nil </span><span class="cov0" title="0">{
+                        return fmt.Errorf("PROFILING should be bool, got: %s : %w", v, err)
+                }</span>
+        }
+        <span class="cov8" title="1">if v := os.Getenv("ADDRESS"); v != "" </span><span class="cov8" title="1">{
+                c.Address = v
+        }</span>
+        <span class="cov8" title="1">if v := os.Getenv("GRPC_ADDRESS"); v != "" </span><span class="cov0" title="0">{
+                c.GRPCAddress = v
+        }</span>
+        <span class="cov8" title="1">if v := os.Getenv("STORE_INTERVAL"); v != "" </span><span class="cov8" title="1">{
+                c.Backup.StoreInterval, err = strconv.Atoi(v)
+                if err != nil </span><span class="cov0" title="0">{
+                        return fmt.Errorf("wrong env STORE_INTERVAL: %w", err)
+                }</span>
+        }
+        <span class="cov8" title="1">if v := os.Getenv("FILE_STORAGE_PATH"); v != "" </span><span class="cov8" title="1">{
+                c.Backup.FileStoragePath = v
+        }</span>
+        <span class="cov8" title="1">if v := os.Getenv("RESTORE"); v != "" </span><span class="cov8" title="1">{
+                c.Backup.Restore, err = strconv.ParseBool(v)
+                if err != nil </span><span class="cov0" title="0">{
+                        return fmt.Errorf("wrong env RESTORE: %w", err)
+                }</span>
+        }
+        <span class="cov8" title="1">if v := os.Getenv("DATABASE_DSN"); v != "" </span><span class="cov8" title="1">{
+                c.DB.DSN = v
+        }</span>
+        <span class="cov8" title="1">if v := os.Getenv("KEY"); v != "" </span><span class="cov8" title="1">{
+                c.Hash.Key = v
+        }</span>
+        <span class="cov8" title="1">if v := os.Getenv("TRUSTED_SUBNET"); v != "" </span><span class="cov0" title="0">{
+                c.TrustedSubnet = v
+        }</span>
+        <span class="cov8" title="1">if v := os.Getenv("CRYPTO_KEY"); v != "" </span><span class="cov0" title="0">{
+                privateKeyFile = &amp;v
+        }</span>
+
+        <span class="cov8" title="1">if privateKeyFile != nil &amp;&amp; *privateKeyFile != "" </span><span class="cov0" title="0">{
+                privateKeyPEM, err := os.ReadFile(*privateKeyFile)
+                if err != nil </span><span class="cov0" title="0">{
+                        return fmt.Errorf("fail to read key: %w", err)
+                }</span>
+                <span class="cov0" title="0">keyBlock, _ := pem.Decode(privateKeyPEM)
+                privateKey, err := x509.ParsePKCS1PrivateKey(keyBlock.Bytes)
+                if err != nil </span><span class="cov0" title="0">{
+                        return fmt.Errorf("fail to parse key: %w", err)
+                }</span>
+                <span class="cov0" title="0">c.PrivateKey = privateKey</span>
+        }
+        <span class="cov8" title="1">return nil</span>
+}
+</pre>
+		
+		<pre class="file" id="file16" style="display: none">package crypt
+
+import (
+        "crypto/rand"
+        "crypto/rsa"
+        "io"
+)
+
+type RSAEncoder struct {
+        random io.Reader
+        key    *rsa.PublicKey
+}
+
+func NewEncoder(key *rsa.PublicKey, random io.Reader) *RSAEncoder <span class="cov8" title="1">{
+        if random == nil </span><span class="cov0" title="0">{
+                random = rand.Reader
+        }</span>
+        <span class="cov8" title="1">return &amp;RSAEncoder{random: random, key: key}</span>
+}
+
+func (r *RSAEncoder) Encode(b []byte) ([]byte, error) <span class="cov8" title="1">{
+        return rsa.EncryptPKCS1v15(r.random, r.key, b)
+}</span>
+
+type RSADecoder struct {
+        random io.Reader
+        key    *rsa.PrivateKey
+}
+
+func NewDecoder(key *rsa.PrivateKey, random io.Reader) *RSADecoder <span class="cov8" title="1">{
+        if random == nil </span><span class="cov0" title="0">{
+                random = rand.Reader
+        }</span>
+        <span class="cov8" title="1">return &amp;RSADecoder{key: key, random: random}</span>
+}
+
+func (r *RSADecoder) Decode(b []byte) ([]byte, error) <span class="cov8" title="1">{
+        return rsa.DecryptPKCS1v15(r.random, r.key, b)
+}</span>
+</pre>
+		
+		<pre class="file" id="file17" style="display: none">package crypt
+
+import (
+        "net/http"
+)
+
+//go:generate mockgen -source=cipher_interceptor.go -destination=./mock/encoder.go -package=mock
+type Encoder interface {
+        Encode([]byte) ([]byte, error)
+}
+
+func NewCipherInterceptor(encoder Encoder, transport http.RoundTripper) *CipherRoundTripper <span class="cov8" title="1">{
+        return &amp;CipherRoundTripper{
+                core:    transport,
+                mutator: NewCipherRequestMutator(encoder),
+        }
+}</span>
+
+type CipherRoundTripper struct {
+        core    http.RoundTripper
+        mutator func(r *http.Request) (*http.Request, error)
+}
+
+func (a *CipherRoundTripper) RoundTrip(request *http.Request) (*http.Response, error) <span class="cov8" title="1">{
+        req, err := a.mutator(request)
+        if err != nil </span><span class="cov8" title="1">{
+                return nil, err
+        }</span>
+        <span class="cov8" title="1">return a.core.RoundTrip(req)</span>
+}
+
+var _ http.RoundTripper = &amp;CipherRoundTripper{}
+</pre>
+		
+		<pre class="file" id="file18" style="display: none">package crypt
+
+import (
+        "bytes"
+        "io"
+        "net/http"
+)
+
+//go:generate mockgen -source=cipher_middleware.go -destination=./mock/decoder.go -package=mock
+type Decoder interface {
+        Decode([]byte) ([]byte, error)
+}
+
+func CipherMiddleware(decoder Decoder) func(next http.Handler) http.Handler <span class="cov8" title="1">{
+        if decoder == nil </span><span class="cov0" title="0">{
+                return func(next http.Handler) http.Handler </span><span class="cov0" title="0">{
+                        return next
+                }</span>
+        }
+
+        <span class="cov8" title="1">return func(next http.Handler) http.Handler </span><span class="cov8" title="1">{
+                return http.HandlerFunc(
+                        func(w http.ResponseWriter, r *http.Request) </span><span class="cov8" title="1">{
+                                defer r.Body.Close()
+                                ciphertext, err := io.ReadAll(r.Body)
+                                if err != nil </span><span class="cov0" title="0">{
+                                        http.Error(w, "empty body", http.StatusInternalServerError)
+                                        return
+                                }</span>
+                                <span class="cov8" title="1">plaintext, err := decoder.Decode(ciphertext)
+                                if err != nil </span><span class="cov8" title="1">{
+                                        http.Error(w, "wrong request", http.StatusBadRequest)
+                                        return
+                                }</span>
+                                <span class="cov8" title="1">req := r.Clone(r.Context())
+                                req.Body = io.NopCloser(bytes.NewReader(plaintext))
+                                next.ServeHTTP(w, req)</span>
+                        },
+                )
+        }
+}
+</pre>
+		
+		<pre class="file" id="file19" style="display: none">package crypt
+
+import (
+        "bytes"
+        "context"
+        "io"
+        "net/http"
+)
+
+func NewCipherRequestMutator(encoder Encoder) func(req *http.Request) (*http.Request, error) <span class="cov8" title="1">{
+        return func(request *http.Request) (*http.Request, error) </span><span class="cov8" title="1">{
+                if encoder == nil || request.Body == nil </span><span class="cov0" title="0">{
+                        return request, nil
+                }</span>
+
+                <span class="cov8" title="1">b, err := io.ReadAll(request.Body)
+                if err != nil </span><span class="cov0" title="0">{
+                        return request, err
+                }</span>
+                <span class="cov8" title="1">defer request.Body.Close()
+
+                ciphertext, err := encoder.Encode(b)
+                if err != nil </span><span class="cov8" title="1">{
+                        return request, err
+                }</span>
+
+                <span class="cov8" title="1">req := request.Clone(context.Background())
+                req.Body = io.NopCloser(bytes.NewReader(ciphertext))
+                req.ContentLength = int64(len(ciphertext))
+                return req, nil</span>
+        }
+}
+</pre>
+		
+		<pre class="file" id="file20" style="display: none">// Package crypt contains working with signs.
+package crypt
+
+import (
+        "crypto/hmac"
+        "crypto/sha256"
+        "encoding/hex"
+        "net/http"
+)
+
+const hashHeader = "HashSHA256"
+
+func ExtractSign(r *http.Request) string <span class="cov8" title="1">{
+        return r.Header.Get(hashHeader)
+}</span>
+
+func ToSignRequest(r *http.Request, value string) <span class="cov8" title="1">{
+        r.Header.Set(hashHeader, value)
+}</span>
+
+func GetSign(data []byte, key []byte) string <span class="cov8" title="1">{
+        h := hmac.New(sha256.New, key)
+        h.Write(data)
+
+        return hex.EncodeToString(h.Sum(nil))
+}</span>
+
+func VerifySign(data []byte, sign string, key []byte) bool <span class="cov8" title="1">{
+        return GetSign(data, key) == sign
+}</span>
+</pre>
+		
+		<pre class="file" id="file21" style="display: none">package crypt
+
+import (
+        "net/http"
+)
+
+func VerifyHashInterceptor(cfg Config, transport http.RoundTripper) *AddHash <span class="cov8" title="1">{
+        return &amp;AddHash{
+                core:   transport,
+                signer: NewSignMutator([]byte(cfg.Key)),
+        }
+}</span>
+
+type AddHash struct {
+        core   http.RoundTripper
+        signer func(r *http.Request) (*http.Request, error)
+}
+
+func (a *AddHash) RoundTrip(request *http.Request) (*http.Response, error) <span class="cov8" title="1">{
+        req, err := a.signer(request)
+        if err != nil </span><span class="cov0" title="0">{
+                return nil, err
+        }</span>
+        <span class="cov8" title="1">return a.core.RoundTrip(req)</span>
+}
+
+var _ http.RoundTripper = &amp;AddHash{}
+</pre>
+		
+		<pre class="file" id="file22" style="display: none">package crypt
+
+import (
+        "bytes"
+        "io"
+        "net/http"
+
+        "github.com/kosalnik/metrics/internal/log"
+)
+
+func HashCheckMiddleware(cfg Config) func(next http.Handler) http.Handler <span class="cov8" title="1">{
+        if cfg.Key == "" </span><span class="cov8" title="1">{
+                return func(next http.Handler) http.Handler </span><span class="cov8" title="1">{
+                        return next
+                }</span>
+        }
+
+        <span class="cov8" title="1">return func(next http.Handler) http.Handler </span><span class="cov8" title="1">{
+                return http.HandlerFunc(
+                        func(w http.ResponseWriter, r *http.Request) </span><span class="cov8" title="1">{
+                                expectedHash := ExtractSign(r)
+                                log.Debug().Str("hash", expectedHash).Msg("Get Hash Header")
+
+                                if expectedHash != "" </span><span class="cov8" title="1">{
+                                        defer r.Body.Close()
+                                        b, err := io.ReadAll(r.Body)
+                                        if err != nil </span><span class="cov0" title="0">{
+                                                http.Error(w, "empty body", http.StatusInternalServerError)
+                                                return
+                                        }</span>
+                                        <span class="cov8" title="1">if !VerifySign(b, expectedHash, []byte(cfg.Key)) </span><span class="cov8" title="1">{
+                                                http.Error(w, "verify hash fail", http.StatusBadRequest)
+                                                return
+                                        }</span>
+                                        <span class="cov8" title="1">req := r.Clone(r.Context())
+                                        req.Body = io.NopCloser(bytes.NewReader(b))
+                                        next.ServeHTTP(w, req)
+                                        return</span>
+                                }
+
+                                <span class="cov0" title="0">next.ServeHTTP(w, r)</span>
+                        },
+                )
+        }
+}
+</pre>
+		
+		<pre class="file" id="file23" style="display: none">package crypt
+
+import (
+        "bytes"
+        "context"
+        "io"
+        "net/http"
+)
+
+func NewSignMutator(key []byte) func(*http.Request) (*http.Request, error) <span class="cov8" title="1">{
+        return func(request *http.Request) (*http.Request, error) </span><span class="cov8" title="1">{
+                if len(key) == 0 || request.Body == nil </span><span class="cov8" title="1">{
+                        return request, nil
+                }</span>
+
+                <span class="cov8" title="1">b, err := io.ReadAll(request.Body)
+                if err != nil </span><span class="cov0" title="0">{
+                        return nil, err
+                }</span>
+                <span class="cov8" title="1">defer request.Body.Close()
+
+                h := GetSign(b, key)
+                req := request.Clone(context.Background())
+                req.Body = io.NopCloser(bytes.NewReader(b))
+                ToSignRequest(req, h)
+                return req, nil</span>
+        }
+}
+</pre>
+		
+		<pre class="file" id="file24" style="display: none">// Package handlers contains handlers.
+// Методы этого пакета создают хендлеры для http.Server
+package handlers
+
+import (
+        "encoding/json"
+        "net/http"
+        "sort"
+        "strings"
+
+        "github.com/kosalnik/metrics/internal/log"
+        "github.com/kosalnik/metrics/internal/storage"
+)
+
+func NewGetAllHandler(s storage.Storager) func(res http.ResponseWriter, req *http.Request) <span class="cov8" title="1">{
+        return func(w http.ResponseWriter, req *http.Request) </span><span class="cov8" title="1">{
+                accept := req.Header.Get("Accept")
+                isJSON := accept != "" &amp;&amp; strings.Contains(accept, "application/json")
+                if isJSON </span><span class="cov0" title="0">{
+                        w.Header().Set("Content-Type", "application/json")
+                }</span> else<span class="cov8" title="1"> {
+                        w.Header().Set("Content-Type", "text/html")
+                }</span>
+                <span class="cov8" title="1">items, err := s.GetAll(req.Context())
+                if err != nil </span><span class="cov0" title="0">{
+                        log.Error().Err(err).Msg("fail get all")
+                        http.Error(w, `"fail get all"`, http.StatusInternalServerError)
+
+                        return
+                }</span>
+                <span class="cov8" title="1">if len(items) == 0 </span><span class="cov0" title="0">{
+                        w.Write([]byte(`[]`))
+                        return
+                }</span>
+                <span class="cov8" title="1">var data []byte
+                if isJSON </span><span class="cov0" title="0">{
+                        data, err = json.Marshal(items)
+                        if err != nil </span><span class="cov0" title="0">{
+                                http.Error(w, `"fail marshal"`, http.StatusInternalServerError)
+
+                                return
+                        }</span>
+                } else<span class="cov8" title="1"> {
+                        t := make([]string, len(items))
+                        for i, v := range items </span><span class="cov8" title="1">{
+                                log.Info().Any("v", v).Msg("get all metrics")
+                                t[i] = v.String()
+                        }</span>
+                        <span class="cov8" title="1">sort.Strings(t)
+                        data = []byte(strings.Join(t, "\n"))</span>
+                }
+                <span class="cov8" title="1">if _, err := w.Write(data); err != nil </span><span class="cov0" title="0">{
+                        log.Error().Err(err).Msg("fail write response")
+                }</span>
+        }
+}
+</pre>
+		
+		<pre class="file" id="file25" style="display: none">package handlers
+
+import (
+        "encoding/json"
+        "fmt"
+        "io"
+        "net/http"
+
+        "github.com/go-chi/chi/v5"
+
+        "github.com/kosalnik/metrics/internal/log"
+        "github.com/kosalnik/metrics/internal/models"
+        "github.com/kosalnik/metrics/internal/storage"
+)
+
+func NewRestGetHandler(s storage.Storager) func(res http.ResponseWriter, req *http.Request) <span class="cov8" title="1">{
+        return func(w http.ResponseWriter, req *http.Request) </span><span class="cov8" title="1">{
+                w.Header().Set("Content-Type", "application/json")
+                data, err := io.ReadAll(req.Body)
+                log.Info().Str("body", string(data)).Msg("Handle Get")
+                if err != nil </span><span class="cov0" title="0">{
+                        http.Error(w, `"Wrong data"`, http.StatusBadRequest)
+                        return
+                }</span>
+                <span class="cov8" title="1">var m models.Metrics
+                if err := json.Unmarshal(data, &amp;m); err != nil </span><span class="cov0" title="0">{
+                        http.Error(w, `"Wrong json"`, http.StatusBadRequest)
+                        return
+                }</span>
+                <span class="cov8" title="1">switch m.MType </span>{
+                case models.MGauge:<span class="cov8" title="1">
+                        v, err := s.GetGauge(req.Context(), m.ID)
+                        if err != nil </span><span class="cov0" title="0">{
+                                http.Error(w, `"fail get gauge"`, http.StatusInternalServerError)
+                                return
+                        }</span>
+                        <span class="cov8" title="1">if v == nil </span><span class="cov8" title="1">{
+                                break</span>
+                        }
+                        <span class="cov8" title="1">if out, err := json.Marshal(v); err != nil </span><span class="cov0" title="0">{
+                                http.Error(w, `"internal error"`, http.StatusInternalServerError)
+                        }</span> else<span class="cov8" title="1"> {
+                                log.Info().Str("body", string(out)).Msg("Handle Get Result")
+                                _, _ = w.Write(out)
+                        }</span>
+                        <span class="cov8" title="1">return</span>
+                case models.MCounter:<span class="cov8" title="1">
+                        v, err := s.GetCounter(req.Context(), m.ID)
+                        if err != nil </span><span class="cov0" title="0">{
+                                http.Error(w, `"fail get counter"`, http.StatusInternalServerError)
+                                return
+                        }</span>
+                        <span class="cov8" title="1">if v == nil </span><span class="cov8" title="1">{
+                                break</span>
+                        }
+                        <span class="cov8" title="1">if out, err := json.Marshal(v); err != nil </span><span class="cov0" title="0">{
+                                http.Error(w, `"internal error"`, http.StatusInternalServerError)
+                        }</span> else<span class="cov8" title="1"> {
+                                _, _ = w.Write(out)
+                        }</span>
+                        <span class="cov8" title="1">return</span>
+                }
+                <span class="cov8" title="1">http.Error(w, `"not found"`, http.StatusNotFound)</span>
+        }
+}
+
+func NewGetHandler(s storage.Storager) func(res http.ResponseWriter, req *http.Request) <span class="cov8" title="1">{
+        return func(w http.ResponseWriter, req *http.Request) </span><span class="cov8" title="1">{
+                mType := models.MType(chi.URLParam(req, "type"))
+                mName := chi.URLParam(req, "name")
+                switch mType </span>{
+                case models.MGauge:<span class="cov8" title="1">
+                        v, err := s.GetGauge(req.Context(), mName)
+                        if err != nil </span><span class="cov0" title="0">{
+                                http.Error(w, `"fail get gauge"`, http.StatusInternalServerError)
+                                return
+                        }</span>
+                        <span class="cov8" title="1">if v == nil </span><span class="cov8" title="1">{
+                                http.NotFound(w, req)
+                                return
+                        }</span>
+                        <span class="cov8" title="1">res := fmt.Sprintf("%v", v.Value)
+                        if _, err := w.Write([]byte(res)); err != nil </span><span class="cov0" title="0">{
+                                http.Error(w, err.Error(), http.StatusInternalServerError)
+                        }</span>
+                        <span class="cov8" title="1">return</span>
+                case models.MCounter:<span class="cov8" title="1">
+                        v, err := s.GetCounter(req.Context(), mName)
+                        if err != nil </span><span class="cov0" title="0">{
+                                http.Error(w, `"fail get counter"`, http.StatusInternalServerError)
+                                return
+                        }</span>
+                        <span class="cov8" title="1">if v == nil </span><span class="cov8" title="1">{
+                                http.NotFound(w, req)
+                                return
+                        }</span>
+                        <span class="cov8" title="1">res := fmt.Sprintf("%v", v.Delta)
+                        if _, err := w.Write([]byte(res)); err != nil </span><span class="cov0" title="0">{
+                                http.Error(w, err.Error(), http.StatusInternalServerError)
+                        }</span>
+                        <span class="cov8" title="1">return</span>
+                }
+                <span class="cov8" title="1">http.Error(w, "Not Found", http.StatusNotFound)</span>
+        }
+}
+</pre>
+		
+		<pre class="file" id="file26" style="display: none">package handlers
+
+import (
+        "context"
+        "net/http"
+        "time"
+
+        "github.com/kosalnik/metrics/internal/storage"
+)
+
+func NewPingHandler(db storage.Pinger) func(res http.ResponseWriter, req *http.Request) <span class="cov8" title="1">{
+        return func(w http.ResponseWriter, req *http.Request) </span><span class="cov8" title="1">{
+                ctx, cancel := context.WithTimeout(context.Background(), time.Second)
+                defer cancel()
+                if err := db.Ping(ctx); err != nil </span><span class="cov8" title="1">{
+                        http.Error(w, "", http.StatusInternalServerError)
+                        return
+                }</span>
+        }
+}
+</pre>
+		
+		<pre class="file" id="file27" style="display: none">package handlers
+
+import (
+        "encoding/json"
+        "fmt"
+        "io"
+        "net/http"
+        "strconv"
+
+        "github.com/go-chi/chi/v5"
+
+        "github.com/kosalnik/metrics/internal/log"
+        "github.com/kosalnik/metrics/internal/models"
+        "github.com/kosalnik/metrics/internal/storage"
+)
+
+func NewRestUpdateHandler(s storage.Storager) func(res http.ResponseWriter, req *http.Request) <span class="cov8" title="1">{
+        return func(res http.ResponseWriter, req *http.Request) </span><span class="cov8" title="1">{
+                res.Header().Set("Content-Type", "application/json")
+                data, err := io.ReadAll(req.Body)
+                log.Debug().Str("data", string(data)).Msg("Handle update")
+                if err != nil </span><span class="cov0" title="0">{
+                        http.Error(res, `"Wrong data"`, http.StatusBadRequest)
+                        return
+                }</span>
+                <span class="cov8" title="1">var m models.Metrics
+                if err := json.Unmarshal(data, &amp;m); err != nil </span><span class="cov8" title="1">{
+                        http.Error(res, `"Wrong json"`, http.StatusBadRequest)
+                        return
+                }</span>
+                <span class="cov8" title="1">switch m.MType </span>{
+                case models.MGauge:<span class="cov8" title="1">
+                        r, err := s.SetGauge(req.Context(), m.ID, m.Value)
+                        if err != nil </span><span class="cov0" title="0">{
+                                http.Error(res, `"fail set gauge"`, http.StatusInternalServerError)
+                                return
+                        }</span>
+                        <span class="cov8" title="1">if out, err := json.Marshal(r); err != nil </span><span class="cov0" title="0">{
+                                http.Error(res, `"internal error"`, http.StatusInternalServerError)
+                        }</span> else<span class="cov8" title="1"> {
+                                _, _ = res.Write(out)
+                        }</span>
+                        <span class="cov8" title="1">return</span>
+                case models.MCounter:<span class="cov8" title="1">
+                        r, err := s.IncCounter(req.Context(), m.ID, m.Delta)
+                        if err != nil </span><span class="cov0" title="0">{
+                                http.Error(res, `"fail inc counter"`, http.StatusInternalServerError)
+                                return
+                        }</span>
+                        <span class="cov8" title="1">if out, err := json.Marshal(r); err != nil </span><span class="cov0" title="0">{
+                                http.Error(res, `"internal error"`, http.StatusInternalServerError)
+                        }</span> else<span class="cov8" title="1"> {
+                                _, _ = res.Write(out)
+                        }</span>
+                        <span class="cov8" title="1">return</span>
+                }
+                <span class="cov8" title="1">http.Error(res, `"not found"`, http.StatusNotFound)</span>
+        }
+}
+
+func NewUpdateHandler(s storage.Storager) func(res http.ResponseWriter, req *http.Request) <span class="cov8" title="1">{
+        return func(res http.ResponseWriter, req *http.Request) </span><span class="cov8" title="1">{
+                res.Header().Set("Content-Type", "text/plain")
+                mType := models.MType(chi.URLParam(req, "type"))
+                mName := chi.URLParam(req, "name")
+                mVal := chi.URLParam(req, "value")
+                log.Debug().
+                        Str("type", string(mType)).
+                        Str("name", mName).
+                        Str("val", mVal).Msg("Handle update")
+                switch mType </span>{
+                case models.MGauge:<span class="cov8" title="1">
+                        v, err := strconv.ParseFloat(mVal, 64)
+                        if err != nil </span><span class="cov8" title="1">{
+                                http.Error(res, "bad request", http.StatusBadRequest)
+
+                                return
+                        }</span>
+                        <span class="cov8" title="1">r, err := s.SetGauge(req.Context(), mName, v)
+                        if err != nil </span><span class="cov0" title="0">{
+                                http.Error(res, `"fail set gauge"`, http.StatusInternalServerError)
+                                return
+                        }</span>
+                        <span class="cov8" title="1">if _, err := res.Write([]byte(fmt.Sprintf("%f", r.Value))); err != nil </span><span class="cov0" title="0">{
+                                log.Error().Err(err).Msg("fail write response")
+                        }</span>
+
+                        <span class="cov8" title="1">return</span>
+                case models.MCounter:<span class="cov8" title="1">
+                        v, err := strconv.ParseInt(mVal, 10, 64)
+                        if err != nil </span><span class="cov8" title="1">{
+                                http.Error(res, "bad request", http.StatusBadRequest)
+                                return
+                        }</span>
+                        <span class="cov8" title="1">r, err := s.IncCounter(req.Context(), mName, v)
+                        if err != nil </span><span class="cov0" title="0">{
+                                log.Error().Err(err).Msg("fail inc counter")
+                                http.Error(res, `"fail inc counter"`, http.StatusInternalServerError)
+                                return
+                        }</span>
+                        <span class="cov8" title="1">if _, err := res.Write([]byte(fmt.Sprintf("%d", r.Delta))); err != nil </span><span class="cov0" title="0">{
+                                log.Error().Err(err).Msg("fail write response")
+                        }</span>
+
+                        <span class="cov8" title="1">return</span>
+                }
+                <span class="cov8" title="1">http.Error(res, "bad request", http.StatusBadRequest)</span>
+        }
+}
+</pre>
+		
+		<pre class="file" id="file28" style="display: none">package handlers
+
+import (
+        "encoding/json"
+        "io"
+        "net/http"
+
+        "github.com/kosalnik/metrics/internal/log"
+        "github.com/kosalnik/metrics/internal/models"
+        "github.com/kosalnik/metrics/internal/storage"
+)
+
+func NewUpdateBatchHandler(s storage.BatchInserter) func(res http.ResponseWriter, req *http.Request) <span class="cov8" title="1">{
+        return func(res http.ResponseWriter, req *http.Request) </span><span class="cov8" title="1">{
+                res.Header().Set("Content-Type", "application/json")
+                data, err := io.ReadAll(req.Body)
+                log.Debug().Str("data", string(data)).Msg("Handle batch update")
+                if err != nil </span><span class="cov0" title="0">{
+                        http.Error(res, `"Wrong data"`, http.StatusBadRequest)
+                        return
+                }</span>
+                <span class="cov8" title="1">var mList []models.Metrics
+                if err := json.Unmarshal(data, &amp;mList); err != nil </span><span class="cov8" title="1">{
+                        http.Error(res, `"Wrong json"`, http.StatusBadRequest)
+                        return
+                }</span>
+                <span class="cov8" title="1">if err := s.UpsertAll(req.Context(), mList); err != nil </span><span class="cov0" title="0">{
+                        http.Error(res, `"fail upsert"`, http.StatusInternalServerError)
+                        return
+                }</span>
+        }
+}
+</pre>
+		
+		<pre class="file" id="file29" style="display: none">// Package logger initializes logger.
+package log
+
+import (
+        "os"
+
+        "github.com/rs/zerolog"
+)
+
+var loggerInstance = zerolog.New(os.Stderr).With().Timestamp().Logger()
+
+type Config struct {
+        Level string
+}
+
+func InitLogger(levelName string) error <span class="cov8" title="1">{
+        level, err := zerolog.ParseLevel(levelName)
+        if err != nil </span><span class="cov8" title="1">{
+                return err
+        }</span>
+        <span class="cov8" title="1">loggerInstance = loggerInstance.Level(level)
+        return nil</span>
+}
+
+func Debug() *zerolog.Event <span class="cov0" title="0">{
+        return loggerInstance.Debug()
+}</span>
+
+func Warn() *zerolog.Event <span class="cov0" title="0">{
+        return loggerInstance.Warn()
+}</span>
+
+func Warning() *zerolog.Event <span class="cov0" title="0">{
+        return loggerInstance.Warn()
+}</span>
+
+func Info() *zerolog.Event <span class="cov0" title="0">{
+        return loggerInstance.Info()
+}</span>
+
+func Error() *zerolog.Event <span class="cov0" title="0">{
+        return loggerInstance.Error()
+}</span>
+
+func Fatal() *zerolog.Event <span class="cov0" title="0">{
+        return loggerInstance.Fatal()
+}</span>
+
+func Panic() *zerolog.Event <span class="cov0" title="0">{
+        return loggerInstance.Panic()
+}</span>
+
+func Log() *zerolog.Event <span class="cov0" title="0">{
+        return loggerInstance.Log()
+}</span>
+</pre>
+		
+		<pre class="file" id="file30" style="display: none">// Package memstorage implements storage in memory.
+package memstorage
+
+import (
+        "context"
+        "sync"
+        "time"
+
+        "github.com/kosalnik/metrics/internal/log"
+        "github.com/kosalnik/metrics/internal/storage"
+
+        "github.com/kosalnik/metrics/internal/models"
+)
+
+type MemStorage struct {
+        updatedAt time.Time
+        gauge     map[string]float64
+        counter   map[string]int64
+        mu        sync.Mutex
+}
+
+func NewMemStorage() *MemStorage <span class="cov8" title="1">{
+        return &amp;MemStorage{
+                gauge:     make(map[string]float64),
+                counter:   make(map[string]int64),
+                updatedAt: time.Now(),
+        }
+}</span>
+
+var _ storage.Storager = &amp;MemStorage{}
+
+func (m *MemStorage) GetGauge(_ context.Context, name string) (*models.Metrics, error) <span class="cov8" title="1">{
+        m.mu.Lock()
+        defer m.mu.Unlock()
+        v, ok := m.gauge[name]
+        if ok </span><span class="cov8" title="1">{
+                return &amp;models.Metrics{ID: name, MType: models.MGauge, Value: v}, nil
+        }</span>
+
+        <span class="cov8" title="1">return nil, nil</span>
+}
+
+func (m *MemStorage) GetCounter(_ context.Context, name string) (*models.Metrics, error) <span class="cov8" title="1">{
+        m.mu.Lock()
+        defer m.mu.Unlock()
+        v, ok := m.counter[name]
+        if ok </span><span class="cov8" title="1">{
+                return &amp;models.Metrics{ID: name, MType: models.MCounter, Delta: v}, nil
+        }</span>
+
+        <span class="cov8" title="1">return nil, nil</span>
+}
+
+func (m *MemStorage) SetGauge(_ context.Context, name string, value float64) (*models.Metrics, error) <span class="cov8" title="1">{
+        m.mu.Lock()
+        defer m.mu.Unlock()
+        m.gauge[name] = value
+        m.updatedAt = time.Now()
+
+        return &amp;models.Metrics{ID: name, MType: models.MGauge, Value: value}, nil
+}</span>
+
+func (m *MemStorage) IncCounter(_ context.Context, name string, value int64) (*models.Metrics, error) <span class="cov8" title="1">{
+        m.mu.Lock()
+        defer m.mu.Unlock()
+        v := m.counter[name] + value
+        log.Info().Str("k", name).Int64("old", m.counter[name]).Int64("new", v).Msg("IncCounter")
+        m.counter[name] = v
+        m.updatedAt = time.Now()
+
+        return &amp;models.Metrics{ID: name, MType: models.MCounter, Delta: v}, nil
+}</span>
+
+func (m *MemStorage) UpsertAll(_ context.Context, list []models.Metrics) error <span class="cov8" title="1">{
+        if len(list) == 0 </span><span class="cov0" title="0">{
+                return nil
+        }</span>
+        <span class="cov8" title="1">m.mu.Lock()
+        defer m.mu.Unlock()
+        log.Info().Any("list", list).Msg("upsertAll")
+        for _, v := range list </span><span class="cov8" title="1">{
+                switch v.MType </span>{
+                case models.MGauge:<span class="cov8" title="1">
+                        t := v.Value
+                        m.gauge[v.ID] = t
+                        m.updatedAt = time.Now()
+                        continue</span>
+                case models.MCounter:<span class="cov8" title="1">
+                        t := v.Delta
+                        m.counter[v.ID] += t
+                        m.updatedAt = time.Now()</span>
+                }
+        }
+
+        <span class="cov8" title="1">return nil</span>
+}
+
+func (m *MemStorage) GetAll(_ context.Context) ([]models.Metrics, error) <span class="cov0" title="0">{
+        m.mu.Lock()
+        defer m.mu.Unlock()
+        res := make([]models.Metrics, len(m.gauge)+len(m.counter))
+        i := 0
+        for k, v := range m.gauge </span><span class="cov0" title="0">{
+                t := v
+                res[i] = models.Metrics{ID: k, MType: models.MGauge, Value: t}
+                i++
+        }</span>
+        <span class="cov0" title="0">for k, v := range m.counter </span><span class="cov0" title="0">{
+                t := v
+                res[i] = models.Metrics{ID: k, MType: models.MCounter, Delta: t}
+                i++
+        }</span>
+        <span class="cov0" title="0">return res, nil</span>
+}
+
+func (m *MemStorage) Close() error <span class="cov0" title="0">{
+        return nil
+}</span>
+
+func (m *MemStorage) Ping(_ context.Context) error <span class="cov0" title="0">{
+        return nil
+}</span>
+
+func (m *MemStorage) UpdatedAt() time.Time <span class="cov0" title="0">{
+        m.mu.Lock()
+        defer m.mu.Unlock()
+
+        return m.updatedAt
+}</span>
+</pre>
+		
+		<pre class="file" id="file31" style="display: none">// Package metric contains implementation of the metrics getter.
+// Method GetMetrics receives the set of metrics from system.
+package metric
+
+import (
+        "context"
+        "runtime"
+
+        "github.com/shirou/gopsutil/cpu"
+        "github.com/shirou/gopsutil/mem"
+
+        "github.com/kosalnik/metrics/internal/log"
+)
+
+func GetMetrics(ctx context.Context) (map[string]float64, error) <span class="cov8" title="1">{
+        var m runtime.MemStats
+        runtime.ReadMemStats(&amp;m)
+
+        r := map[string]float64{
+                "Alloc":         float64(m.Alloc),
+                "BuckHashSys":   float64(m.BuckHashSys),
+                "Frees":         float64(m.Frees),
+                "GCCPUFraction": m.GCCPUFraction,
+                "GCSys":         float64(m.GCSys),
+                "HeapAlloc":     float64(m.HeapAlloc),
+                "HeapIdle":      float64(m.HeapIdle),
+                "HeapInuse":     float64(m.HeapInuse),
+                "HeapObjects":   float64(m.HeapObjects),
+                "HeapReleased":  float64(m.HeapReleased),
+                "HeapSys":       float64(m.HeapSys),
+                "LastGC":        float64(m.LastGC),
+                "Lookups":       float64(m.Lookups),
+                "MCacheInuse":   float64(m.MCacheInuse),
+                "MCacheSys":     float64(m.MCacheSys),
+                "MSpanInuse":    float64(m.MSpanInuse),
+                "MSpanSys":      float64(m.MSpanSys),
+                "Mallocs":       float64(m.Mallocs),
+                "NextGC":        float64(m.NextGC),
+                "NumForcedGC":   float64(m.NumForcedGC),
+                "NumGC":         float64(m.NumGC),
+                "OtherSys":      float64(m.OtherSys),
+                "PauseTotalNs":  float64(m.PauseTotalNs),
+                "StackInuse":    float64(m.StackInuse),
+                "StackSys":      float64(m.StackSys),
+                "Sys":           float64(m.Sys),
+                "TotalAlloc":    float64(m.TotalAlloc),
+        }
+
+        if cpuUsage, err := cpu.PercentWithContext(ctx, 0, false); err == nil </span><span class="cov8" title="1">{
+                r["CPUutilization1"] = float64(cpuUsage[0])
+        }</span> else<span class="cov0" title="0"> {
+                log.Error().Err(err).Msg("get cpu usage fail")
+        }</span>
+
+        <span class="cov8" title="1">if memUsage, err := mem.VirtualMemory(); err == nil </span><span class="cov8" title="1">{
+                r["TotalMemory"] = float64(memUsage.Total)
+                r["FreeMemory"] = float64(memUsage.Free)
+        }</span> else<span class="cov0" title="0"> {
+                log.Error().Err(err).Msg("get memory usage fail")
+        }</span>
+
+        <span class="cov8" title="1">return r, nil</span>
+}
+</pre>
+		
+		<pre class="file" id="file32" style="display: none">// Package models содержит определения моделей, используемых приложением.
+package models
+
+import (
+        "encoding/json"
+        "fmt"
+)
+
+type Metrics struct {
+        ID    string  `json:"id"`              // имя метрики
+        MType MType   `json:"type"`            // параметр, принимающий значение gauge или counter
+        Delta int64   `json:"delta,omitempty"` // значение метрики в случае передачи counter
+        Value float64 `json:"value,omitempty"` // значение метрики в случае передачи gauge
+}
+
+func (m *Metrics) MarshalJSON() ([]byte, error) <span class="cov8" title="1">{
+        switch m.MType </span>{
+        case MGauge:<span class="cov8" title="1">
+                return json.Marshal(
+                        struct {
+                                ID    string  `json:"id"`
+                                MType MType   `json:"type"`
+                                Value float64 `json:"value"`
+                        }{m.ID, m.MType, m.Value},
+                )</span>
+        case MCounter:<span class="cov8" title="1">
+                return json.Marshal(
+                        struct {
+                                ID    string `json:"id"`
+                                MType MType  `json:"type"`
+                                Delta int64  `json:"delta"`
+                        }{m.ID, m.MType, m.Delta},
+                )</span>
+        }
+
+        <span class="cov0" title="0">return json.Marshal(m)</span>
+}
+
+type MType string
+
+const (
+        MGauge   MType = "gauge"
+        MCounter MType = "counter"
+)
+
+func (m *Metrics) String() string <span class="cov8" title="1">{
+        if m.MType == MCounter </span><span class="cov8" title="1">{
+                return fmt.Sprintf("%s = %d", m.ID, m.Delta)
+        }</span>
+
+        <span class="cov8" title="1">return fmt.Sprintf("%s = %g", m.ID, m.Value)</span>
+}
+</pre>
+		
+		<pre class="file" id="file33" style="display: none">package postgres
+
+import (
+        "context"
+        "database/sql"
+        "errors"
+        "time"
+)
+
+func NewConn(dsn string) (*sql.DB, error) <span class="cov8" title="1">{
+        db, err := sql.Open("pgx", dsn)
+        if err != nil </span><span class="cov0" title="0">{
+                return nil, err
+        }</span>
+        <span class="cov8" title="1">ctx, cancel := context.WithTimeout(context.Background(), time.Second)
+        defer cancel()
+        var ok bool
+        row := db.QueryRowContext(ctx, "SELECT true AS ok")
+        if err := row.Scan(&amp;ok); err != nil </span><span class="cov0" title="0">{
+                return nil, err
+        }</span>
+        <span class="cov8" title="1">if !ok </span><span class="cov0" title="0">{
+                return nil, errors.New("DB Connection timeout exceed")
+        }</span>
+        <span class="cov8" title="1">return db, nil</span>
+}
+</pre>
+		
+		<pre class="file" id="file34" style="display: none">// Package postgres содержит реализацию репозиториев к БД postgres.
+package postgres
+
+import (
+        "context"
+        "database/sql"
+        "errors"
+        "fmt"
+        "sync"
+        "time"
+
+        "github.com/kosalnik/metrics/internal/log"
+        "github.com/kosalnik/metrics/internal/models"
+)
+
+var schemaGaugeSQL = `CREATE TABLE IF NOT EXISTS gauge(
+            id VARCHAR(200) PRIMARY KEY,
+            value double precision not null
+    )`
+
+var schemaCounterSQL = `CREATE TABLE IF NOT EXISTS counter(
+            id VARCHAR(200) PRIMARY KEY,
+            value bigint not null
+    )`
+
+type DBStorage struct {
+        updatedAt time.Time
+        db        *sql.DB
+        mu        sync.Mutex
+}
+
+func NewDBStorage(db *sql.DB) (*DBStorage, error) <span class="cov8" title="1">{
+        return &amp;DBStorage{mu: sync.Mutex{}, updatedAt: time.Now(), db: db}, nil
+}</span>
+
+func (d *DBStorage) CreateTablesIfNotExist(ctx context.Context) error <span class="cov8" title="1">{
+        return d.inTransaction(ctx, func(tr *sql.Tx) error </span><span class="cov8" title="1">{
+                if _, err := d.db.ExecContext(ctx, schemaCounterSQL); err != nil </span><span class="cov0" title="0">{
+                        return err
+                }</span>
+                <span class="cov8" title="1">if _, err := d.db.ExecContext(ctx, schemaGaugeSQL); err != nil </span><span class="cov0" title="0">{
+                        return err
+                }</span>
+                <span class="cov8" title="1">return nil</span>
+        })
+}
+
+func (d *DBStorage) GetGauge(ctx context.Context, name string) (*models.Metrics, error) <span class="cov8" title="1">{
+        r := d.db.QueryRowContext(ctx, "SELECT value FROM gauge WHERE id = $1", name)
+        var v float64
+        if err := r.Scan(&amp;v); err != nil </span><span class="cov0" title="0">{
+                if errors.Is(err, sql.ErrNoRows) </span><span class="cov0" title="0">{
+                        return nil, nil
+                }</span>
+                <span class="cov0" title="0">log.Error().Err(err).Msg("fail db request. get gauge")
+                return nil, err</span>
+        }
+        <span class="cov8" title="1">return &amp;models.Metrics{ID: name, MType: models.MGauge, Value: v}, nil</span>
+}
+
+func (d *DBStorage) SetGauge(ctx context.Context, name string, value float64) (*models.Metrics, error) <span class="cov8" title="1">{
+        s := "INSERT INTO gauge (id, value) VALUES ($1, $2) ON CONFLICT (id) DO UPDATE SET value = $2"
+        _, err := d.db.ExecContext(ctx, s, name, value)
+        if err != nil </span><span class="cov0" title="0">{
+                log.Error().Err(err).Msg("fail db request. set gauge")
+
+                return nil, err
+        }</span>
+        <span class="cov8" title="1">d.setUpdatedAt()
+        v, err := d.GetGauge(ctx, name)
+
+        return v, err</span>
+}
+
+func (d *DBStorage) GetCounter(ctx context.Context, name string) (*models.Metrics, error) <span class="cov8" title="1">{
+        r := d.db.QueryRowContext(ctx, "SELECT value FROM counter WHERE id = $1", name)
+        var v int64
+        if err := r.Scan(&amp;v); err != nil </span><span class="cov0" title="0">{
+                if errors.Is(err, sql.ErrNoRows) </span><span class="cov0" title="0">{
+                        return nil, nil
+                }</span>
+                <span class="cov0" title="0">log.Error().Err(err).Msg("fail db request. get counter")
+
+                return nil, err</span>
+        }
+        <span class="cov8" title="1">return &amp;models.Metrics{ID: name, MType: models.MCounter, Delta: v}, nil</span>
+}
+
+func (d *DBStorage) IncCounter(ctx context.Context, name string, value int64) (*models.Metrics, error) <span class="cov8" title="1">{
+        s := "INSERT INTO counter (id, value) VALUES ($1, $2) ON CONFLICT (id) DO UPDATE SET value = counter.value + $2"
+        _, err := d.db.ExecContext(ctx, s, name, value)
+        if err != nil </span><span class="cov0" title="0">{
+                log.Error().Err(err).Msg("fail db request. inc counter")
+                return nil, err
+        }</span>
+        <span class="cov8" title="1">d.setUpdatedAt()
+        v, err := d.GetCounter(ctx, name)
+
+        return v, err</span>
+}
+
+func (d *DBStorage) inTransaction(ctx context.Context, fn func(tr *sql.Tx) error) error <span class="cov8" title="1">{
+        tr, err := d.db.BeginTx(ctx, nil)
+        if err != nil </span><span class="cov0" title="0">{
+                return err
+        }</span>
+        <span class="cov8" title="1">err = fn(tr)
+        if err != nil </span><span class="cov0" title="0">{
+                err := tr.Rollback()
+                if err != nil </span><span class="cov0" title="0">{
+                        return fmt.Errorf("fail rollback transaction: %w", err)
+                }</span>
+                <span class="cov0" title="0">return err</span>
+        }
+        <span class="cov8" title="1">return nil</span>
+}
+
+func (d *DBStorage) UpsertAll(ctx context.Context, list []models.Metrics) (err error) <span class="cov8" title="1">{
+        return d.inTransaction(ctx, func(tr *sql.Tx) error </span><span class="cov8" title="1">{
+                incCounterSt, err := tr.PrepareContext(
+                        ctx,
+                        "INSERT INTO counter (id, value) VALUES ($1, $2) ON CONFLICT (id) DO UPDATE SET value = counter.value + $2",
+                )
+                if err != nil </span><span class="cov0" title="0">{
+                        return fmt.Errorf("fail upsert: %w", err)
+                }</span>
+                <span class="cov8" title="1">defer incCounterSt.Close()
+                setGaugeSt, err := tr.PrepareContext(
+                        ctx,
+                        "INSERT INTO gauge (id, value) VALUES ($1, $2) ON CONFLICT (id) DO UPDATE SET value = $2",
+                )
+                if err != nil </span><span class="cov0" title="0">{
+                        return fmt.Errorf("fail upsert: %w", err)
+                }</span>
+                <span class="cov8" title="1">defer setGaugeSt.Close()
+                log.Info().Any("list", list).Msg("upsertAll")
+                for _, v := range list </span><span class="cov8" title="1">{
+                        switch v.MType </span>{
+                        case models.MGauge:<span class="cov8" title="1">
+                                if _, err := setGaugeSt.ExecContext(ctx, v.ID, v.Value); err != nil </span><span class="cov0" title="0">{
+                                        return err
+                                }</span>
+                                <span class="cov8" title="1">continue</span>
+                        case models.MCounter:<span class="cov8" title="1">
+                                if _, err := incCounterSt.ExecContext(ctx, v.ID, v.Delta); err != nil </span><span class="cov0" title="0">{
+                                        return err
+                                }</span>
+                        }
+                }
+                <span class="cov8" title="1">if err := tr.Commit(); err != nil </span><span class="cov0" title="0">{
+                        return fmt.Errorf("fail commit transaction: %w", err)
+                }</span>
+                <span class="cov8" title="1">d.setUpdatedAt()
+                return nil</span>
+        })
+}
+
+func (d *DBStorage) GetAll(ctx context.Context) ([]models.Metrics, error) <span class="cov8" title="1">{
+        g, err := d.getAllGauge(ctx)
+        if err != nil </span><span class="cov0" title="0">{
+                return nil, err
+        }</span>
+        <span class="cov8" title="1">c, err := d.getAllCounter(ctx)
+        if err != nil </span><span class="cov0" title="0">{
+                return nil, err
+        }</span>
+
+        <span class="cov8" title="1">return append(g, c...), nil</span>
+}
+
+func (d *DBStorage) getAllGauge(ctx context.Context) ([]models.Metrics, error) <span class="cov8" title="1">{
+        var res []models.Metrics
+        rows, err := d.db.QueryContext(ctx, "SELECT id, value FROM gauge ORDER BY id")
+        if err != nil </span><span class="cov0" title="0">{
+                if errors.Is(err, sql.ErrNoRows) </span><span class="cov0" title="0">{
+                        return res, nil
+                }</span>
+                <span class="cov0" title="0">return nil, err</span>
+        }
+        <span class="cov8" title="1">defer rows.Close()
+
+        for rows.Next() </span><span class="cov8" title="1">{
+                m := models.Metrics{MType: models.MGauge}
+                if err := rows.Scan(&amp;m.ID, &amp;m.Value); err != nil </span><span class="cov0" title="0">{
+                        return nil, err
+                }</span>
+                <span class="cov8" title="1">res = append(res, m)</span>
+        }
+
+        <span class="cov8" title="1">if err := rows.Err(); err != nil </span><span class="cov0" title="0">{
+                return nil, err
+        }</span>
+
+        <span class="cov8" title="1">return res, nil</span>
+}
+
+func (d *DBStorage) getAllCounter(ctx context.Context) ([]models.Metrics, error) <span class="cov8" title="1">{
+        var res []models.Metrics
+        rows, err := d.db.QueryContext(ctx, "SELECT id, value FROM counter ORDER BY id")
+        if err != nil </span><span class="cov0" title="0">{
+                if errors.Is(err, sql.ErrNoRows) </span><span class="cov0" title="0">{
+                        return res, nil
+                }</span>
+                <span class="cov0" title="0">return nil, err</span>
+        }
+        <span class="cov8" title="1">defer rows.Close()
+
+        for rows.Next() </span><span class="cov8" title="1">{
+                m := models.Metrics{MType: models.MCounter}
+                if err := rows.Scan(&amp;m.ID, &amp;m.Delta); err != nil </span><span class="cov0" title="0">{
+                        return nil, err
+                }</span>
+                <span class="cov8" title="1">res = append(res, m)</span>
+        }
+
+        <span class="cov8" title="1">if err := rows.Err(); err != nil </span><span class="cov0" title="0">{
+                return nil, err
+        }</span>
+
+        <span class="cov8" title="1">return res, nil</span>
+}
+
+func (d *DBStorage) Close() error <span class="cov0" title="0">{
+        return d.db.Close()
+}</span>
+
+func (d *DBStorage) UpdatedAt() time.Time <span class="cov0" title="0">{
+        d.mu.Lock()
+        defer d.mu.Unlock()
+
+        return d.updatedAt
+}</span>
+
+func (d *DBStorage) setUpdatedAt() <span class="cov8" title="1">{
+        d.mu.Lock()
+        defer d.mu.Unlock()
+
+        d.updatedAt = time.Now()
+}</span>
+
+func (d *DBStorage) Ping(ctx context.Context) error <span class="cov8" title="1">{
+        return d.db.PingContext(ctx)
+}</span>
+</pre>
+		
+		<pre class="file" id="file35" style="display: none">package util
+
+import (
+        "errors"
+        "net"
+        "os"
+)
+
+// GetMyHostIP - получить ip своего хоста
+func GetMyHostIP() (net.IP, error) <span class="cov8" title="1">{
+        hostname, err := os.Hostname()
+        if err != nil </span><span class="cov0" title="0">{
+                return nil, err
+        }</span>
+        <span class="cov8" title="1">addr, err := net.LookupIP(hostname)
+        if err != nil </span><span class="cov0" title="0">{
+                return nil, err
+        }</span>
+        <span class="cov8" title="1">if len(addr) == 0 </span><span class="cov0" title="0">{
+                return nil, errors.New("not found")
+        }</span>
+        <span class="cov8" title="1">return addr[0], nil</span>
+}
+</pre>
+		
+		<pre class="file" id="file36" style="display: none">package version
+
+import (
+        "fmt"
+        "io"
+
+        "github.com/kosalnik/metrics/internal/log"
+)
+
+type VersionInfo struct {
+        BuildVersion string
+        BuildDate    string
+        BuildCommit  string
+}
+
+const hello = `Build version: %s
+Build date: %s
+Build commit: %s
+`
+
+func (b VersionInfo) Print(w io.Writer) <span class="cov8" title="1">{
+        p := []any{
+                val(b.BuildVersion),
+                val(b.BuildDate),
+                val(b.BuildCommit),
+        }
+        if _, err := fmt.Fprintf(w, hello, p...); err != nil </span><span class="cov0" title="0">{
+                log.Error().Err(err).Msg("Fail to print the build version")
+        }</span>
+}
+
+func val(v string) string <span class="cov8" title="1">{
+        if v == "" </span><span class="cov8" title="1">{
+                return "N/A"
+        }</span>
+        <span class="cov8" title="1">return v</span>
+}
+</pre>
+		
+		</div>
+	</body>
+	<script>
+	(function() {
+		var files = document.getElementById('files');
+		var visible;
+		files.addEventListener('change', onChange, false);
+		function select(part) {
+			if (visible)
+				visible.style.display = 'none';
+			visible = document.getElementById(part);
+			if (!visible)
+				return;
+			files.value = part;
+			visible.style.display = 'block';
+			location.hash = part;
+		}
+		function onChange() {
+			select(files.value);
+			window.scrollTo(0, 0);
+		}
+		if (location.hash != "") {
+			select(location.hash.substr(1));
+		}
+		if (!visible) {
+			select("file0");
+		}
+	})();
+	</script>
+</html>
